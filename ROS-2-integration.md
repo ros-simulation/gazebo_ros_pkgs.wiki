@@ -104,9 +104,9 @@ N/A
 
 ### Migration notes
 _Note: the following changes are proposed and are open to discussion at #512_
-* Plugins in gazebo_plugins typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see <a name="#migration-notes-3">gazebo_ros</a>). This will allow each plugin to exist as it's own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
-* In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using ```<namespace>``` tag (see <a name="#migration-notes-3">gazebo_ros</a>).
-* In ROS1, plugins often has sdf fields for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see <a name="#migration-notes-3">gazebo_ros</a>).
+* Plugins in gazebo_plugins typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see [gazebo_ros](#migration-notes-3)). This will allow each plugin to exist as it's own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
+* In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using ```<namespace>``` tag (see [gazebo_ros](#migration-notes-3)).
+* In ROS1, plugins often has sdf fields for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
 * Plugin's usage of tf_prefix functionality will be removed, as it was deprecated long ago
 * Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
 * Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in gazebo
