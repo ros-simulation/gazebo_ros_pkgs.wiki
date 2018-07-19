@@ -109,7 +109,7 @@ _Note: the following changes are proposed and are open to discussion at #512_
 * In ROS1, plugins often has sdf fields for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
 * Plugin's usage of tf_prefix functionality will be removed, as it was deprecated long ago
 * Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
-* Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in gazebo
+* Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in gazebo
 * Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
   * `gazebo_ros_depth_camera` and `gazebo_ros_openni_kinect` as `gazebo_ros_depth_camera`, like in PR #757
   * `gazebo_ros_laser`, `gazebo_ros_block_laser`, and `gazebo_ros_gpu_laser` as `gazebo_ros_ray_sensor`
@@ -126,7 +126,7 @@ _Note: the following changes are proposed and are open to discussion at #512_
 _Note: the following changes are proposed and are open to discussion at #512_
 
 * In the ROS1 version of gazebo_ros, the gazebo_ros_api plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, the api plugin will be optional.
-* There will be a new class In ROS2, ``gazebo_ros::Node``` which is a child of ```rclcpp::Node```. Plugins will use this instead of directly using ```rclcpp::Node``.
+* There will be a new class In ROS2, ```gazebo_ros::Node``` which is a child of ```rclcpp::Node```. Plugins will use this instead of directly using ```rclcpp::Node``.
   * ```gazebo_ros::Node``` will have a static ```rclcpp::Executor``` shared among all instances to handle spinning. This executor will be started when the first ```gazebo_ros::Node``` is created and destoryed when the last ```gazebo_ros::Node``` is destroyed.
   * There will be a new plugin ```gazebo_ros_initialization``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
   * ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations. The sdf will follow this format:
