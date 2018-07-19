@@ -106,7 +106,7 @@ N/A
 _Note: the following changes are proposed and are open to discussion at #512_
 * Plugins in gazebo_plugins typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see [gazebo_ros](#migration-notes-3)). This will allow each plugin to exist as it's own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
 * In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using ```<namespace>``` tag (see [gazebo_ros](#migration-notes-3)).
-* In ROS1, plugins often has sdf fields for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
+* In ROS1, plugins often had SDF fields like ```<odomTopic>``` for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
 * Plugin's usage of tf_prefix functionality will be removed, as it was deprecated long ago
 * Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
 * Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in gazebo
@@ -129,7 +129,7 @@ _Note: the following changes are proposed and are open to discussion at #512_
 * There will be a new class In ROS2, ```gazebo_ros::Node``` which is a child of ```rclcpp::Node```. Plugins will use this instead of directly using ```rclcpp::Node```.
   * ```gazebo_ros::Node``` will have a static ```rclcpp::Executor``` shared among all instances to handle spinning. This executor will be started when the first ```gazebo_ros::Node``` is created and destoryed when the last ```gazebo_ros::Node``` is destroyed.
   * There will be a new plugin ```gazebo_ros_initialization``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
-  * ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations. The sdf will follow this format:
+  * ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations and avoid inconsistencies/duplicate code. The sdf will follow this format:
   ```
    <!-- Optional configurations for a plugin's Node -->
    <ros>
