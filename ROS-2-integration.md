@@ -52,7 +52,10 @@ This document describes the design and status of the integration between Gazebo 
 |                    | PubQueue                         |  |
 |                    | vision_reconfigure               |  |
 | gazebo_ros         |                                  |  |
-|                    | gazebo_ros_api_plugin            | [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
+|                    | :new: node                       | :construction: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
+|                    | :new: executor                   | :construction: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
+|                    | :new: gazebo_ros_init            | :construction: |
+|                    | gazebo_ros_api_plugin            |  |
 |                    | gazebo_ros_paths_plugin          |  |
 |                    | gazebo_interface.py              |  |
 |                    | elevator_world.launch            |  |
@@ -103,18 +106,23 @@ N/A
 **Status**: :hourglass_flowing_sand: Pending
 
 ### Migration notes
-_Note: the following changes are proposed and are open to discussion at #512_
-* Plugins in gazebo_plugins typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see [gazebo_ros](#migration-notes-3)). This will allow each plugin to exist as it's own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
-* In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using ```<namespace>``` tag (see [gazebo_ros](#migration-notes-3)).
-* In ROS1, plugins often had SDF fields like ```<odomTopic>``` for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
-* Plugin's usage of tf_prefix functionality will be removed, as it was deprecated long ago
-* Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
-* Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in gazebo
-* Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
+
+* :hourglass_flowing_sand: Plugins in `gazebo_plugins` typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see [gazebo_ros](#migration-notes-3)). This will allow each plugin to exist as its own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
+
+* :hourglass_flowing_sand: In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using ```<namespace>``` tag (see [gazebo_ros](#migration-notes-3)).
+
+* :hourglass_flowing_sand: In ROS1, plugins often had SDF fields like ```<odomTopic>``` for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
+
+* :hourglass_flowing_sand: Plugin's usage of `tf_prefix` functionality will be removed, as it was deprecated long ago
+
+* :hourglass_flowing_sand: Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
+
+* :hourglass_flowing_sand: Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in Gazebo.
+
+* :hourglass_flowing_sand: Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
   * `gazebo_ros_depth_camera` and `gazebo_ros_openni_kinect` as `gazebo_ros_depth_camera`, like in PR #757
   * `gazebo_ros_laser`, `gazebo_ros_block_laser`, and `gazebo_ros_gpu_laser` as `gazebo_ros_ray_sensor`
   * `gazebo_ros_imu` will be removed. Users should instead use `gazebo_ros_imu_sensor` which uses gazebo's imu sensor instead of simulating an imu within the plugin.
-
 
 ## :open_file_folder: gazebo_ros
 
@@ -123,13 +131,15 @@ _Note: the following changes are proposed and are open to discussion at #512_
 **Status**: :hourglass_flowing_sand: Pending
 
 ### Migration notes
-_Note: the following changes are proposed and are open to discussion at #512_
 
-* In the ROS1 version of gazebo_ros, the gazebo_ros_api plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, the api plugin will be optional.
-* There will be a new class In ROS2, ```gazebo_ros::Node``` which is a child of ```rclcpp::Node```. Plugins will use this instead of directly using ```rclcpp::Node```.
-  * ```gazebo_ros::Node``` will have a static ```rclcpp::Executor``` shared among all instances to handle spinning. This executor will be started when the first ```gazebo_ros::Node``` is created and destoryed when the last ```gazebo_ros::Node``` is destroyed.
-  * There will be a new plugin ```gazebo_ros_initialization``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
-  * ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations and avoid inconsistencies/duplicate code. The sdf will follow this format:
+* :construction: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) There will be a new class In ROS2, ```gazebo_ros::Node``` which is a child of ```rclcpp::Node```. Plugins will use this instead of directly using ```rclcpp::Node```.
+
+* :construction: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) ```gazebo_ros::Node``` will have a static ```rclcpp::Executor``` shared among all instances to handle spinning. This executor will be started when the first ```gazebo_ros::Node``` is created and destroyed when the last ```gazebo_ros::Node``` is destroyed.
+
+* :construction: In the ROS1 version of `gazebo_ros`, the `gazebo_ros_api` plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, there will be a new plugin ```gazebo_ros_init``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
+
+* :construction: ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations and avoid inconsistencies/duplicate code. The SDF will follow this format:
+
   ```
    <!-- Optional configurations for a plugin's Node -->
    <ros>
@@ -149,6 +159,20 @@ _Note: the following changes are proposed and are open to discussion at #512_
      </parameters>
    </ros>
   ```
+* :hourglass_flowing_sand: The rest of the functionality provided by ```gazebo_ros_api``` on ROS 1 will be broken into smaller plugins on ROS 2, for example:
+
+| Plugin | Topic name | Message / Service |
+| ------ | ---------- | ----------------- |
+| gazebo_ros_physics | pause_physics          | service |
+|                    | unpause_physics        | service |
+|                    | set_physics_properties | service |
+|                    | get_physics_properties | service |
+|                    | clock                  | service |
+| gazebo_ros_factory | spawn_sdf_model        | service |
+|                    | spawn_urdf_model       | service |
+|                    | delete_model           | service |
+|                    | delete_light           | service |
+|  _etc..._          |                        |         |
 
 ## :open_file_folder: gazebo_ros_control
 
