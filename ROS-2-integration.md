@@ -52,14 +52,14 @@ This document describes the design and status of the integration between Gazebo 
 |                    | PubQueue                         |  |
 |                    | vision_reconfigure               |  |
 | gazebo_ros         |                                  |  |
-|                    | :new: node                       | :construction: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
-|                    | :new: executor                   | :construction: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
+|                    | :new: node                       | :heavy_check_mark: |
+|                    | :new: executor                   | :heavy_check_mark: |
 |                    | :new: gazebo_ros_init            | :construction: |
 |                    | gazebo_ros_api_plugin            |  |
 |                    | gazebo_ros_paths_plugin          |  |
 |                    | gazebo_interface.py              |  |
 |                    | elevator_world.launch            |  |
-|                    | empty_world.launch               |  |
+|                    | empty_world.launch               | :construction: |
 |                    | mud_world.launch                 |  |
 |                    | range_world.launch               |  |
 |                    | rubble_world.launch              |  |
