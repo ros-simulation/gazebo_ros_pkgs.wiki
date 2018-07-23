@@ -76,17 +76,17 @@ This document describes the design and status of the integration between Gazebo 
 |                    | libcommon.sh                     |  |
 |                    | perf                             |  |
 |                    | spawn_model                      |  |
-| gazebo_ros_control |                                  |  |
+| gazebo_ros_control |                                  | :no_entry_sign: Blocked by [ros2_control](https://github.com/ros-controls/ros2_control/issues/1) |
 |                    | default_robot_hw_sim             |  |
 |                    | gazebo_ros_control_plugin        |  |
 |                    | robot_hw_sim                     |  |
-| gazebo_ros_pkgs    |                                  |  |
+| gazebo_ros_pkgs    |                                  | :construction:  |
 
 ## :open_file_folder: gazebo_dev
 
 **Description**: Provides a cmake config for the default version of Gazebo for the ROS distribution.
 
-**Status**: :heavy_check_mark: Done
+**Status**: :heavy_check_mark: Done [PR #770](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/770)
 
 ### Migration notes
 
@@ -96,7 +96,7 @@ N/A
 
 **Description**: Message and service data structures for interacting with Gazebo from ROS.
 
-**Status**: :heavy_check_mark: Done
+**Status**: :heavy_check_mark: Done [PR #769](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/769)
 
 ### Migration notes
 
@@ -131,7 +131,7 @@ N/A
 
 **Description**: Provides ROS plugins that offer message and service publishers for interfacing with Gazebo through ROS.
 
-**Status**: :hourglass_flowing_sand: Pending
+**Status**: :construction: Under development
 
 ### Migration notes
 
@@ -177,22 +177,24 @@ N/A
 |                    | delete_light           | service |
 |  _etc..._          |                        |         |
 
+* :hourglass_flowing_sand: On ROS 1, launch files made use of a few [bash scripts](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_ros/scripts) to setup environment variables and load plugins before running Gazebo executables. On ROS 2, launch files are not XML-based anymore, but Python-based. This means we can embed the logic which was previously on these bash scripts into the launch files themselves.
+
 ## :open_file_folder: gazebo_ros_control
 
 **Description**: Provides an interface between Gazebo and ROS control.
 
-**Status**: :hourglass_flowing_sand: Pending
+**Status**: :no_entry_sign: Blocked
 
 ### Migration notes
 
-TODO
+Blocked by `ros2_control`, see its current status [here](https://github.com/ros-controls/ros2_control/issues/1).
 
 ## :open_file_folder: gazebo_ros_pkgs
 
 **Description**: Metapackage which provides interfaces for using ROS with Gazebo.
 
-**Status**: :hourglass_flowing_sand: Pending
+**Status**: :construction: Under development
 
 ### Migration notes
 
-TODO
+Basic migration using `ament_package` since special metapackage logic doesn't exist yet, see its status [here](https://github.com/ros2/ros2/issues/408).
