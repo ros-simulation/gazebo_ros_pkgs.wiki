@@ -6,6 +6,7 @@ This document describes the design and status of the integration between Gazebo 
 
 * The currently targeted versions are Gazebo 9 and ROS Bouncy.
 * The code will live in the `ros2` branch of this repository.
+* This is currently under active development and this document is being updated over time. Comments are welcome on [issue #512](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/512).
 
 ## :chart_with_upwards_trend: Status
 
@@ -16,9 +17,9 @@ This document describes the design and status of the integration between Gazebo 
 | gazebo_plugins     |                                  |  |
 |                    | gazebo_ros_block_laser           |  |
 |                    | gazebo_ros_bumper                |  |
-|                    | gazebo_ros_camera                |  |
-|                    | gazebo_ros_camera_utils          |  |
-|                    | gazebo_ros_depth_camera          |  |
+|                    | gazebo_ros_camera                | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
+|                    | gazebo_ros_camera_utils          | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
+|                    | gazebo_ros_depth_camera          | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
 |                    | gazebo_ros_diff_drive            |  |
 |                    | gazebo_ros_elevator              |  |
 |                    | gazebo_ros_f3d                   |  |
@@ -34,20 +35,20 @@ This document describes the design and status of the integration between Gazebo 
 |                    | gazebo_ros_joint_trajectory      |  |
 |                    | gazebo_ros_laser                 |  |
 |                    | gazebo_ros_multicamera           |  |
-|                    | gazebo_ros_openni_kinect         |  |
+|                    | gazebo_ros_openni_kinect         | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
 |                    | gazebo_ros_p3d                   |  |
 |                    | gazebo_ros_planar_move           |  |
 |                    | gazebo_ros_projector             |  |
-|                    | gazebo_ros_prosilica             |  |
+|                    | gazebo_ros_prosilica             | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
 |                    | gazebo_ros_range                 |  |
 |                    | gazebo_ros_skid_steer_drive      |  |
 |                    | gazebo_ros_template              |  |
 |                    | gazebo_ros_tricycle_drive        |  |
-|                    | gazebo_ros_triggered_camera      |  |
+|                    | gazebo_ros_triggered_camera      | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
 |                    | gazebo_ros_triggered_multicamera |  |
 |                    | gazebo_ros_utils                 |  |
 |                    | gazebo_ros_vacuum_gripper        |  |
-|                    | gazebo_ros_video                 |  |
+|                    | gazebo_ros_video                 | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
 |                    | MultiCameraPlugin                |  |
 |                    | PubQueue                         |  |
 |                    | vision_reconfigure               |  |
@@ -80,7 +81,7 @@ This document describes the design and status of the integration between Gazebo 
 |                    | default_robot_hw_sim             |  |
 |                    | gazebo_ros_control_plugin        |  |
 |                    | robot_hw_sim                     |  |
-| gazebo_ros_pkgs    |                                  | :construction: [PR #777](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/777)  |
+| gazebo_ros_pkgs    |                                  | :heavy_check_mark: [PR #777](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/777)  |
 
 ## :open_file_folder: gazebo_dev
 
@@ -193,8 +194,8 @@ Blocked by `ros2_control`, see its current status [here](https://github.com/ros-
 
 **Description**: Metapackage which provides interfaces for using ROS with Gazebo.
 
-**Status**: :construction: Under development
+**Status**: :heavy_check_mark: Done [PR #777](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/777)
 
 ### Migration notes
 
-:construction: [PR #777](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/777) Basic migration using `ament_package` since special metapackage logic doesn't exist yet, see its status [here](https://github.com/ros2/ros2/issues/408).
+Basic migration using `ament_package` since special metapackage logic doesn't exist yet, see its status [here](https://github.com/ros2/ros2/issues/408).
