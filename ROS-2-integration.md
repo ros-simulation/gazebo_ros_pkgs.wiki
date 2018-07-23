@@ -80,7 +80,7 @@ This document describes the design and status of the integration between Gazebo 
 |                    | default_robot_hw_sim             |  |
 |                    | gazebo_ros_control_plugin        |  |
 |                    | robot_hw_sim                     |  |
-| gazebo_ros_pkgs    |                                  | :construction:  |
+| gazebo_ros_pkgs    |                                  | :construction: [PR #777](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/777)  |
 
 ## :open_file_folder: gazebo_dev
 
@@ -197,4 +197,4 @@ Blocked by `ros2_control`, see its current status [here](https://github.com/ros-
 
 ### Migration notes
 
-Basic migration using `ament_package` since special metapackage logic doesn't exist yet, see its status [here](https://github.com/ros2/ros2/issues/408).
+:construction: [PR #777](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/777) Basic migration using `ament_package` since special metapackage logic doesn't exist yet, see its status [here](https://github.com/ros2/ros2/issues/408).
