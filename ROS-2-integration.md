@@ -2,7 +2,7 @@
 
 ## :clipboard: Overview
 
-This document describes the design and status of the integration between Gazebo and ROS 2.
+This document contains the current design of the integration between Gazebo and ROS 2.
 
 * The currently targeted versions are Gazebo 9 and ROS Bouncy.
 * The code will live in the `ros2` branch of this repository.
@@ -68,11 +68,9 @@ N/A
 
 ### Migration notes
 
-* :heavy_check_mark:  [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) There is a new class In ROS2, ```gazebo_ros::Node``` which is a child of ```rclcpp::Node```. Plugins will use this instead of directly using ```rclcpp::Node```.
+* :heavy_check_mark:  [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) There is a new class in ROS2, ```gazebo_ros::Node``` which is a child of ```rclcpp::Node```. Plugins will use this instead of directly using ```rclcpp::Node```. 
 
 * :heavy_check_mark: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) ```gazebo_ros::Node``` has a static ```rclcpp::Executor``` shared among all instances to handle spinning. This executor will be started when the first ```gazebo_ros::Node``` is created and destroyed when the last ```gazebo_ros::Node``` is destroyed.
-
-* :heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) In the ROS1 version of `gazebo_ros`, the `gazebo_ros_api` plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, there will be a new plugin ```gazebo_ros_init``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
 
 * :construction: ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations and avoid inconsistencies/duplicate code. The SDF will follow this format:
 
@@ -95,6 +93,9 @@ N/A
      </parameters>
    </ros>
   ```
+
+* :heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) In the ROS1 version of `gazebo_ros`, the `gazebo_ros_api` plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, there will be a new plugin ```gazebo_ros_init``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
+
 * :hourglass_flowing_sand: The rest of the functionality provided by ```gazebo_ros_api``` on ROS 1 will be broken into smaller plugins on ROS 2, for example:
 
 | Plugin | Topic name | Message / Service |
@@ -111,6 +112,8 @@ N/A
 |  _etc..._          |                        |         |
 
 * :hourglass_flowing_sand: On ROS 1, launch files made use of a few [bash scripts](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_ros/scripts) to setup environment variables and load plugins before running Gazebo executables. On ROS 2, launch files are not XML-based anymore, but Python-based. This means we can embed the logic which was previously on these bash scripts into the launch files themselves.
+
+* :hourglass_flowing_sand: It is possible that having one ROS Node per plugin will add too much overhead. To overcome that, the architecture could be updated in a way that allows different plugins sharing the same node, for example, if they're in the same robot. This is not a priority at the moment, but the API can be updated to make this transition easier in the future.
 
 ## :open_file_folder: gazebo_ros_control
 
