@@ -56,14 +56,14 @@ This document describes the design and status of the integration between Gazebo 
 |                    | :new: node                       | :heavy_check_mark: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
 |                    | :new: executor                   | :heavy_check_mark: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
 |                    | gazebo_ros_api_plugin            |  |
-|                    | ├── :new: gazebo_ros_init        |:construction: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) |
+|                    | ├── :new: gazebo_ros_init        |:heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) |
 |                    | ├── :new: gazebo_ros_physics     |  |
 |                    | ├── :new: gazebo_ros_factory     |  |
 |                    | └── :new: ...                    |  |
 |                    | gazebo_ros_paths_plugin          |  |
 |                    | gazebo_interface.py              |  |
 |                    | elevator_world.launch            |  |
-|                    | empty_world.launch(.py)          | :construction: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) |
+|                    | empty_world.launch(.py)          | :heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) (args missing due to [ros2/launch](https://github.com/ros2/launch/issues/107)) |
 |                    | mud_world.launch                 |  |
 |                    | range_world.launch               |  |
 |                    | rubble_world.launch              |  |
@@ -140,7 +140,7 @@ N/A
 
 * :heavy_check_mark: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) ```gazebo_ros::Node``` has a static ```rclcpp::Executor``` shared among all instances to handle spinning. This executor will be started when the first ```gazebo_ros::Node``` is created and destroyed when the last ```gazebo_ros::Node``` is destroyed.
 
-* :construction: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) In the ROS1 version of `gazebo_ros`, the `gazebo_ros_api` plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, there will be a new plugin ```gazebo_ros_init``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
+* :heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) In the ROS1 version of `gazebo_ros`, the `gazebo_ros_api` plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, there will be a new plugin ```gazebo_ros_init``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
 
 * :construction: ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations and avoid inconsistencies/duplicate code. The SDF will follow this format:
 
