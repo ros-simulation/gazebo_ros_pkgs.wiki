@@ -8,80 +8,12 @@ This document describes the design and status of the integration between Gazebo 
 * The code will live in the `ros2` branch of this repository.
 * This is currently under active development and this document is being updated over time. Comments are welcome on [issue #512](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/512).
 
-## :chart_with_upwards_trend: Status
+### Highlights
 
-| Package            |                                  | Status |
-| ------------------ | -------------------------------- | ------ |
-| gazebo_dev         |                                  | :heavy_check_mark: [PR #770](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/770) |
-| gazebo_msgs        |                                  | :heavy_check_mark: [PR #769](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/769) |
-| gazebo_plugins     |                                  |  |
-|                    | gazebo_ros_block_laser           |  |
-|                    | gazebo_ros_bumper                |  |
-|                    | gazebo_ros_camera                | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
-|                    | gazebo_ros_camera_utils          | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
-|                    | gazebo_ros_depth_camera          | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
-|                    | gazebo_ros_diff_drive            |  |
-|                    | gazebo_ros_elevator              |  |
-|                    | gazebo_ros_f3d                   |  |
-|                    | gazebo_ros_force                 |  |
-|                    | gazebo_ros_ft_sensor             |  |
-|                    | gazebo_ros_gpu_laser             |  |
-|                    | gazebo_ros_hand_of_god           |  |
-|                    | gazebo_ros_harness               |  |
-|                    | gazebo_ros_imu                   |  |
-|                    | gazebo_ros_imu_sensor            |  |
-|                    | gazebo_ros_joint_pose_trajectory |  |
-|                    | gazebo_ros_joint_state_publisher |  |
-|                    | gazebo_ros_joint_trajectory      |  |
-|                    | gazebo_ros_laser                 |  |
-|                    | gazebo_ros_multicamera           |  |
-|                    | gazebo_ros_openni_kinect         | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
-|                    | gazebo_ros_p3d                   |  |
-|                    | gazebo_ros_planar_move           |  |
-|                    | gazebo_ros_projector             |  |
-|                    | gazebo_ros_prosilica             | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
-|                    | gazebo_ros_range                 |  |
-|                    | gazebo_ros_skid_steer_drive      |  |
-|                    | gazebo_ros_template              |  |
-|                    | gazebo_ros_tricycle_drive        |  |
-|                    | gazebo_ros_triggered_camera      | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
-|                    | gazebo_ros_triggered_multicamera |  |
-|                    | gazebo_ros_utils                 |  |
-|                    | gazebo_ros_vacuum_gripper        |  |
-|                    | gazebo_ros_video                 | :no_entry_sign: Blocked by [image_transport](https://github.com/ros2/ros2/issues/531) |
-|                    | MultiCameraPlugin                |  |
-|                    | PubQueue                         |  |
-|                    | vision_reconfigure               |  |
-| gazebo_ros         |                                  |  |
-|                    | :new: node                       | :heavy_check_mark: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
-|                    | :new: executor                   | :heavy_check_mark: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) |
-|                    | gazebo_ros_api_plugin            |  |
-|                    | ├── :new: gazebo_ros_init        |:heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) |
-|                    | ├── :new: gazebo_ros_physics     |  |
-|                    | ├── :new: gazebo_ros_factory     |  |
-|                    | └── :new: ...                    |  |
-|                    | gazebo_ros_paths_plugin          |  |
-|                    | gazebo_interface.py              |  |
-|                    | elevator_world.launch            |  |
-|                    | empty_world.launch(.py)          | :heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) (args missing due to [ros2/launch](https://github.com/ros2/launch/issues/107)) |
-|                    | mud_world.launch                 |  |
-|                    | range_world.launch               |  |
-|                    | rubble_world.launch              |  |
-|                    | shapes_world.launch              |  |
-|                    | willowgarage_world.launch        |  |
-|                    | debug                            |  |
-|                    | gazebo                           |  |
-|                    | gdbrun                           |  |
-|                    | gzclient                         |  |
-|                    | gzserver                         |  |
-|                    | libcommon.sh                     |  |
-|                    | perf                             |  |
-|                    | spawn_model                      |  |
-| gazebo_ros_control |                                  | :no_entry_sign: Blocked by [ros2_control](https://github.com/ros-controls/ros2_control/issues/1) |
-|                    | default_robot_hw_sim             |  |
-|                    | gazebo_ros_control_plugin        |  |
-|                    | robot_hw_sim                     |  |
-| gazebo_ros_pkgs    |                                  | :heavy_check_mark: [PR #777](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/777)  |
+* `gazebo_ros_api_plugin` will be broken into smaller, optional plugins.
+* Gazebo-ROS plugins can be loaded at runtime even if Gazebo wasn't launched with a specific `SystemPlugin`.
+* Common SDF parameters across plugins to set things like namespace and remapping rules.
+* More to come!
 
 ## :open_file_folder: gazebo_dev
 
@@ -111,7 +43,7 @@ N/A
 
 ### Migration notes
 
-* :hourglass_flowing_sand: Plugins in `gazebo_plugins` typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see [gazebo_ros](#migration-notes-3)). This will allow each plugin to exist as its own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
+* :heavy_check_mark:  [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) Plugins in `gazebo_plugins` typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see [gazebo_ros](#migration-notes-3)). This will allow each plugin to exist as its own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
 
 * :hourglass_flowing_sand: In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using ```<namespace>``` tag (see [gazebo_ros](#migration-notes-3)).
 
