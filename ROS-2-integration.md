@@ -96,20 +96,7 @@ N/A
 
 * :heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) In the ROS1 version of `gazebo_ros`, the `gazebo_ros_api` plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, there will be a new plugin ```gazebo_ros_init``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
 
-* :hourglass_flowing_sand: The rest of the functionality provided by ```gazebo_ros_api``` on ROS 1 will be broken into smaller plugins on ROS 2, for example:
-
-| Plugin | Topic name | Message / Service |
-| ------ | ---------- | ----------------- |
-| gazebo_ros_physics | pause_physics          | service |
-|                    | unpause_physics        | service |
-|                    | set_physics_properties | service |
-|                    | get_physics_properties | service |
-|                    | clock                  | service |
-| gazebo_ros_factory | spawn_sdf_model        | service |
-|                    | spawn_urdf_model       | service |
-|                    | delete_model           | service |
-|                    | delete_light           | service |
-|  _etc..._          |                        |         |
+* :hourglass_flowing_sand: The rest of the functionality provided by ```gazebo_ros_api``` on ROS 1 will be broken into smaller plugins on ROS 2. See [issue 779](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/779) for a more detailed discussion.
 
 * :hourglass_flowing_sand: On ROS 1, launch files made use of a few [bash scripts](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_ros/scripts) to setup environment variables and load plugins before running Gazebo executables. On ROS 2, launch files are not XML-based anymore, but Python-based. This means we can embed the logic which was previously on these bash scripts into the launch files themselves.
 
