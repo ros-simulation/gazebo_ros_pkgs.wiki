@@ -72,25 +72,26 @@ N/A
 
 * :heavy_check_mark: [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) ```gazebo_ros::Node``` has a static ```rclcpp::Executor``` shared among all instances to handle spinning. This executor will be started when the first ```gazebo_ros::Node``` is created and destroyed when the last ```gazebo_ros::Node``` is destroyed.
 
-* :construction: ```gazebo_ros::Node``` can optionally be constructed with an SDF element which will set the node's namespace, remapping rules, and initial arguments based on the SDF. This will allow plugins to share a standard mechanism for these operations and avoid inconsistencies/duplicate code. The SDF will follow this format:
+* :heavy_check_mark:  [PR #781](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/781) ```gazebo_ros::Node``` can optionally be constructed with an SDF element which can set the node's namespace, remapping rules, and initial arguments. This will allow plugins to share a standard mechanism for these operations and avoid inconsistencies/duplicate code. The SDF follows this format:
 
   ```
    <!-- Optional configurations for a plugin's Node -->
    <ros>
+
      <!-- Name of node, only use if plugin is one node -->
      <node_name></node_name>
+
      <!-- Namespace of the node -->
      <namespace></namespace>
+
      <!-- Command line arguments sent to Node's contructor for remappings -->
-     <arguments>
-        <argument>my_topic:=new_topic</argument>
-        <argument>__name:=super_cool_node</argument>
-     </arguments>
+     <argument>my_topic:=new_topic</argument>
+     <argument>__name:=super_cool_node</argument>
+
      <!-- Initial ROS params set for node -->
-     <parameters>
-        <parameter name="max_velocity">55</parameter>
-        <parameter name="publish_odom">True</parameter>
-     </parameters>
+     <parameter name="max_velocity" type="double">55.9</parameter>
+     <parameter name="publish_odom" type="bool">True</parameter>
+
    </ros>
   ```
 
