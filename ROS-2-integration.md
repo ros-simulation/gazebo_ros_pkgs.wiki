@@ -45,7 +45,7 @@ N/A
 
 * :heavy_check_mark:  [PR #771](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/771) Plugins in `gazebo_plugins` typically had one or more ```NodeHandle``` instances to interact with ROS. In ROS2, plugins will use ```gazebo_ros::Node``` instead (see [gazebo_ros](#migration-notes-3)). This will allow each plugin to exist as its own Node in the ROS graph, with its own parameters, namespace, loggers, etc.
 
-* :hourglass_flowing_sand: In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using ```<namespace>``` tag (see [gazebo_ros](#migration-notes-3)).
+* :heavy_check_mark: [PR #781](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/781) In ROS1, plugins were inconsistent in their handling of namespaces, but generally used the ```<robotNamespace>``` tag.  In ROS2, the ```gazebo_ros::Node``` implementation [accepts an SDF element](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_ros/include/gazebo_ros/node.hpp#L53) and can parse the ```<ros><namespace>``` tag. Try [this demo](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/ros2/gazebo_plugins/worlds/gazebo_ros_force_demo.world) for example.
 
 * :hourglass_flowing_sand: In ROS1, plugins often had SDF fields like ```<odomTopic>``` for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
 
