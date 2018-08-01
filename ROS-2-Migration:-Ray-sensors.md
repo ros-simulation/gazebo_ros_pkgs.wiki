@@ -1,14 +1,17 @@
 # Overview
-In ROS2, a new plugin ```gazebo_ros_ray_sensor``` is being added to replace the functionality of the 4 plugins listed below. This plugin provides an interface to the output of a ray of gpu_ray gazebo sensor in ROS. The following guide lists the steps needed to get similar behavior.
+In ROS2, a new plugin ```gazebo_ros_ray_sensor``` is being added to replace the functionality of the 4 plugins listed below. This plugin provides an interface to the output of a ray of gpu_ray gazebo sensor in ROS. The following guide lists the steps needed to migrate robots using the old plugins.
 
-To provide the different outputs of these plugins, a paramter ```<output_type>``` is added to set the message type the plugin publishes. It can be:
-* ```<output_type>sensor_msgs/PointCloud2</output_type>```
-* ```<output_type>sensor_msgs/PointCloud</output_type>```
-* ```<output_type>sensor_msgs/LaserScan</output_type>```
-* ```<output_type>sensor_msgs/Range</output_type>```
+To provide the different outputs of these plugins, a paramter ```<output_type>``` is added to set the message type the plugin publishes.
 
-# Common:
-The following migration notes apply to all of the previous ray plugins:
+# Table of Contents
+1. [Shared Migration Steps](#Common)
+1. [Additional steps for gazebo_ros_laser](#gazebo_ros_laser)
+1. [Additional steps for gazebo_ros_gpu_laser](#gazebo_ros_gpu_laser)
+1. [Additional steps for gazebo_ros_block_laser](#gazebo_ros_block_laser)
+1. [Additional steps for gazebo_ros_range](#gazebo_ros_range)
+
+# Shared
+The following migration notes apply to all previous ray plugins:
 
 * ray vs gpu_ray: ```gazebo_ros_ray_sensor``` supports either the gazebo's ray or gpu_ray sensor for any output type. This is no longer different plugins for the two sensors!
 * Namespaces: ```<robotNamespace>``` has been replaced with ```<namespace>my_namespace</namespace``` within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros). By default, the plugins will be in the root namespace.
