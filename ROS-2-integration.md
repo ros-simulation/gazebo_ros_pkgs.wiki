@@ -57,7 +57,7 @@ N/A
 
 * :hourglass_flowing_sand: Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
   * `gazebo_ros_depth_camera` and `gazebo_ros_openni_kinect` as `gazebo_ros_depth_camera`, like in PR #757
-  * `gazebo_ros_laser`, `gazebo_ros_block_laser`, and `gazebo_ros_gpu_laser` as `gazebo_ros_ray_sensor`
+  * `gazebo_ros_laser`, `gazebo_ros_block_laser`, `gazebo_ros_gpu_laser`, `gazebo_ros_range` as `gazebo_ros_ray_sensor` (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors))
   * `gazebo_ros_imu` will be removed. Users should instead use `gazebo_ros_imu_sensor` which uses gazebo's imu sensor instead of simulating an imu within the plugin.
 
 ## :open_file_folder: gazebo_ros
