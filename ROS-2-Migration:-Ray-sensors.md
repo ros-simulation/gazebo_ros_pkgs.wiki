@@ -13,19 +13,25 @@ To provide the different outputs of these plugins, a paramter ```<output_type>``
 # Shared
 The following migration notes apply to all previous ray plugins:
 
-* ray vs gpu_ray: ```gazebo_ros_ray_sensor``` supports either the gazebo's ray or gpu_ray sensor for any output type. This is no longer different plugins for the two sensors!
-* Namespaces: ```<robotNamespace>``` has been replaced with ```<namespace>my_namespace</namespace``` within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros). By default, the plugins will be in the root namespace.
-* Topic name: ```<topicName>``` has been replace with remapping rules. Use ```<argument>~/out:=my_topic</argument>```  within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros).
-* TF Frame ID: The use of tf prefixes has been deprecated entirely (a decision of the TF maintainers). The TF frame will by default be the name of the link the sensor is attached to, but may be overridden by setting the ```<frame_name>``` tag.
-* The plugins no longer add noise using a ```<gaussianNoise>``` tag. Instead, set the noise tag with the sensor as demonstrated in the examples below.
-* The ```<updateRate>``` tag is no longer supported. Instead, set the update_rate tag with the sensor as demonstrated in the examples below.
-* 
+* **ray** vs **gpu_ray**: ```gazebo_ros_ray_sensor``` supports either the gazebo's `ray` or `gpu_ray` sensor for any output type. This are no longer different plugins for the two sensors!
 
+* **Namespaces**: ```<robotNamespace>``` has been replaced with ```<namespace>my_namespace</namespace>``` within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros). By default, the plugins will be in the root namespace.
+
+* **Topic name**: ```<topicName>``` has been replaced with remapping rules. Use ```<argument>~/out:=my_topic</argument>```  within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros).
+
+* **TF Frame ID**: The use of tf prefixes has been [deprecated entirely](http://wiki.ros.org/tf2/Migration#Removal_of_support_for_tf_prefix). The TF frame will by default be the name of the link the sensor is attached to, but may be overridden by setting the ```<frame_name>``` tag.
+
+* **Noise**: The plugins no longer add noise using a ```<gaussianNoise>``` tag. Instead, set the noise tag with the sensor as demonstrated in the examples below.
+
+* **Update rate**: The ```<updateRate>``` tag is no longer supported. Instead, set the update_rate tag with the sensor as demonstrated in the examples below.
 
 ## gazebo_ros_laser
+
 ### Additional Changes
-* If the sensor has multiple vertical rays, the published LaserScan will be the complete horizontal scan from the center vertical ray. In the ROS1 version, having multiple vertical rays would produce invalid output without warning/error.
-* You must add ```<output_type>sensor_msgs/LaserScan</output_type>``` for the plugin to publish a LaserScan rather than the default sensor_msgs/PointCloud2.
+
+* If the sensor has multiple vertical rays, the published `LaserScan` will be the complete horizontal scan from the center vertical ray. In the ROS1 version, having multiple vertical rays would produce invalid output without warning/error.
+
+* You must add ```<output_type>sensor_msgs/LaserScan</output_type>``` for the plugin to publish a `LaserScan` rather than the default `sensor_msgs/PointCloud2`.
 
 ### Example Migration
 **ROS1**
@@ -62,9 +68,6 @@ The following migration notes apply to all previous ray plugins:
 <link name="hokuyo_link">
   <!-- Visuals / Collisions omitted for this example -->
   <sensor type="gpu_ray" name="head_hokuyo_sensor">
-    <pose>0 0 0 0 0 0</pose>
-    <visualize>false</visualize>
-    <update_rate>40</update_rate>
     <ray>
       <scan>
         <horizontal>
@@ -81,7 +84,7 @@ The following migration notes apply to all previous ray plugins:
       </range>
     </ray>
     <!-- Using gazebo's update rate instead of plugin's -->
-    <update_rate>40</update_rate>
+    <update_rate>30</update_rate>
     <!-- Using gazebo's noise instead of plugin's -->
     <noise>
       <type>gaussian</type>
@@ -103,11 +106,19 @@ The following migration notes apply to all previous ray plugins:
 ```
 
 ## gazebo_ros_gpu_laser
-Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just change the ```<sensor type="ray" ...``` to ```<sensor type="gpu_ray" ...``` to use the GPU for faster simulation. The ```gazebo_ros_ray_sensor``` plugin will work with either a ray or gpu_ray sensor.
+
+### Additional Changes
+
+Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just change the ```<sensor type="ray" ...``` to ```<sensor type="gpu_ray" ...``` to use the GPU for faster simulation. The ```gazebo_ros_ray_sensor``` plugin will work with either a `ray` or `gpu_ray` sensor.
 
 ## gazebo_ros_block_laser
-* If you prefer to continue using the legacy PointCloud rather than PointCloud2, you must add ```<output_type>sensor_msgs/PointCloud</output_type>``` to the plugin's SDF
+
+### Additional Changes
+
+* If you prefer to continue using the legacy `PointCloud` rather than `PointCloud2`, you must add ```<output_type>sensor_msgs/PointCloud</output_type>``` to the plugin's SDF
+
 * The `<hokuyoMinIntensity>` tag has been replaced with `<min_intensity>`
+
 ### Example Migration
 **ROS1**
 ```.xml
@@ -179,7 +190,7 @@ Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just chan
       <mean>0.0</mean>
       <stddev>0.01</stddev>
     </noise>
-    <plugin name="gazebo_ros_head_hokuyo_controller" filename="libgazebo_ros_ray_sensor.so">
+    <plugin name="gazebo_ros_block_laser_controller" filename="libgazebo_ros_ray_sensor.so">
       <!-- Change namespace and output topic so published topic is /rrbot/laser/pointcloud -->
       <ros>
         <namespace>/rrbot/laser</namespace>
@@ -197,10 +208,15 @@ Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just chan
 ```
 
 ## gazebo_ros_range
+
+### Additional Changes
+
 * Users no longer set the ```<fov>``` tag to define the output range message's field of view. The field of view is instead set to the sensor's true field of view. 
+
   * This is calculated as ```max(hDiff, vDiff)```, where `hDiff` and `vDiff` are the field of view of the horizontal and vertical rays. 
-    Note that users should have the same angle range in the horizontal and vertical rays to follow the convention in the sensor_msgs/Range message.
-* You must add ```<output_type>sensor_msgs/Range</output_type>``` for the plugin to publish a Range rather than the default sensor_msgs/PointCloud2.
+    > Note that users should have the same angle range in the horizontal and vertical rays to follow the convention in the `sensor_msgs/Range` message.
+
+* You must add ```<output_type>sensor_msgs/Range</output_type>``` for the plugin to publish a `Range` rather than the default `sensor_msgs/PointCloud2`.
 
 ### Example Migration
 **ROS1**
@@ -266,14 +282,14 @@ Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just chan
       </range>
     </ray>
     <!-- Using gazebo's update rate instead of plugin's -->
-    <update_rate>40</update_rate>
+    <update_rate>30</update_rate>
     <!-- Using gazebo's noise instead of plugin's -->
     <noise>
       <type>gaussian</type>
       <mean>0.0</mean>
       <stddev>0.01</stddev>
     </noise>
-    <plugin name="gazebo_ros_head_hokuyo_controller" filename="libgazebo_ros_ray_sensor.so">
+    <plugin name="gazebo_ros_range_controller" filename="libgazebo_ros_ray_sensor.so">
       <!-- Change namespace and output topic so published topic is /rrbot/laser/scan -->
       <ros>
         <namespace>/rrbot</namespace>
