@@ -9,8 +9,9 @@ This plugin has been removed in ROS2, as the same functionality can be had throu
 * ```<frameName>``` has been renamed to ```<frame_name>```. Without this set, the frame will default to the sensor's parent link name.
 * `<updateRateHz>`/`<updateRate>` has been removed. Instead, set the update rate in the sensor's SDF
 * `<robotNamespace>` has been removed, instead use `<namespace>my_namespace</namespace>`within the `<ros>` tag for the plugin.
-* `<topicName>` has been removed. Instead, use a remapping rule `<argument>~/out:=my_new_topic<argument>` within the `<ros>` tag for the plugin
+* `<topicName>` has been removed. Instead, use a remapping rule `<argument>~/out:=my_new_topic<argument>` within the `<ros>` tag for the plugin.
 * `<gaussianNoise>` has been removed. Instead, set noise in [the sensor](http://sdformat.org/spec?ver=1.6&elem=sensor#sensor_imu). Currently, noise on orientation is not supported. If you need this feature, consider adding it to gazebo.
+* `<always_on>true</always_on>` is still required in the sensor's SDF.
 
 ### Example Migration
 # ROS1
