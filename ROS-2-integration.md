@@ -101,7 +101,7 @@ N/A
 
 * :hourglass_flowing_sand: On ROS 1, launch files made use of a few [bash scripts](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_ros/scripts) to setup environment variables and load plugins before running Gazebo executables. On ROS 2, launch files are not XML-based anymore, but Python-based. This means we can embed the logic which was previously on these bash scripts into the launch files themselves.
 
-* :hourglass_flowing_sand: It is possible that having one ROS Node per plugin will add too much overhead. To overcome that, the architecture could be updated in a way that allows different plugins sharing the same node, for example, if they're in the same robot. This is not a priority at the moment, but the API can be updated to make this transition easier in the future.
+* :hourglass_flowing_sand: It is possible that having one ROS Node per plugin will add too much overhead. See [issue #797](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/797)
 
 ## :open_file_folder: gazebo_ros_control
 
