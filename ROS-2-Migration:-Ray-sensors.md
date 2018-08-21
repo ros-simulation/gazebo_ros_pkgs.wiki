@@ -25,6 +25,12 @@ The following migration notes apply to all previous ray plugins:
 
 * **Update rate**: The ```<updateRate>``` tag is no longer supported. Instead, set the `update_rate` tag with the sensor as demonstrated in the examples below.
 
+* **Output type**: The `<output_type>` tag can take one of these values:
+    * `sensor_msgs/PointCloud2`: 3D cloud of points (default)
+    * `sensor_msgs/PointCloud`: 3D cloud of points
+    * `sensor_msgs/LaserScan`: 2D scan, uses center vertical ray if there are multiple
+    * `sensor_msgs/Range`: Single distance value, minimum of all ray ranges of parent sensor
+
 ## gazebo_ros_laser
 
 ### Additional Changes
