@@ -1,5 +1,5 @@
 # Overview
-This pages describes the changes to simulation time in ROS 2, including a guide to migrate.
+This pages describes simulation time in ROS 2, which works very similarly to simulation time in ROS 1.
 
 ## Sim time
 As in ROS 1, nodes in ROS 2 can be configured to use _ROS time_, which is fed by an external source publishing to the `/clock` topic, such as a simulator or data playback.
