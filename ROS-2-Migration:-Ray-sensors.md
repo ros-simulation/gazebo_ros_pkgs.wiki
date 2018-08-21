@@ -1,7 +1,7 @@
 # Overview
-In ROS2, a new plugin ```gazebo_ros_ray_sensor``` is being added to replace the functionality of the 4 plugins listed below. This plugin provides an interface to the output of a ray of gpu_ray gazebo sensor in ROS. The following guide lists the steps needed to migrate robots using the old plugins.
+In ROS2, a new plugin ```gazebo_ros_ray_sensor``` is being added to replace the functionality of the 4 plugins listed below. This plugin provides an interface to the output of a `ray` or `gpu_ray` gazebo sensor in ROS. The following guide lists the steps needed to migrate robots using the old plugins.
 
-To provide the different outputs of these plugins, a paramter ```<output_type>``` is added to set the message type the plugin publishes.
+To provide the different outputs of these plugins, a parameter ```<output_type>``` is added to set the message type the plugin publishes.
 
 # Table of Contents
 1. [Shared Migration Steps](#Common)
@@ -13,7 +13,7 @@ To provide the different outputs of these plugins, a paramter ```<output_type>``
 # Shared
 The following migration notes apply to all previous ray plugins:
 
-* **ray** vs **gpu_ray**: ```gazebo_ros_ray_sensor``` supports either the gazebo's `ray` or `gpu_ray` sensor for any output type. This are no longer different plugins for the two sensors!
+* **ray** vs **gpu_ray**: ```gazebo_ros_ray_sensor``` supports either the gazebo's `ray` or `gpu_ray` sensor for any output type. There are no longer different plugins for the two sensors!
 
 * **Namespaces**: ```<robotNamespace>``` has been replaced with ```<namespace>my_namespace</namespace>``` within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros). By default, the plugins will be in the root namespace.
 
@@ -23,7 +23,7 @@ The following migration notes apply to all previous ray plugins:
 
 * **Noise**: The plugins no longer add noise using a ```<gaussianNoise>``` tag. Instead, set the noise tag with the sensor as demonstrated in the examples below.
 
-* **Update rate**: The ```<updateRate>``` tag is no longer supported. Instead, set the update_rate tag with the sensor as demonstrated in the examples below.
+* **Update rate**: The ```<updateRate>``` tag is no longer supported. Instead, set the `update_rate` tag with the sensor as demonstrated in the examples below.
 
 ## gazebo_ros_laser
 
