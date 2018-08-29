@@ -11,9 +11,10 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
     | ----- | ----- |
     | `leftJoint` | `left_joint` |
     | `rightJoint` | `right_joint` |
-    | `rightJoint` | `right_joint` |
-    | `rightJoint` | `right_joint` |
-    | `rightJoint` | `right_joint` |
+    | `wheelSeparation` | `wheel_separation` |
+    | `wheelDiameter` | `wheel_diameter` |
+    | `wheelTorque` | `max_wheel_torque` |
+    | `wheelTorque` | `max_wheel_torque` |
 
 
 
@@ -36,7 +37,7 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
         <rightJoint>right_wheel_joint</rightJoint>
         <wheelSeparation>0.5380</wheelSeparation>
         <wheelDiameter>0.3</wheelDiameter>
-        <torque>20</torque>
+        <wheelTorque>20</wheelTorque>
         <commandTopic>cmd_vel</commandTopic>
         <odometryTopic>odom</odometryTopic>
         <odometryFrame>odom</odometryFrame>
@@ -71,13 +72,14 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
         <!-- Replace camelCase elements with camel_case ones -->
         <left_joint>left_wheel_joint</left_joint>
         <right_joint>right_wheel_joint</right_joint>
-
-        <wheelSeparation>0.5380</wheelSeparation>
-        <wheelDiameter>0.3</wheelDiameter>
-        <torque>20</torque>
-        <commandTopic>cmd_vel</commandTopic>
+        <wheel_separation>0.5380</wheel_separation>
+        <wheel_diameter>0.3</wheel_diameter>
+        <command_topic>cmd_vel</command_topic>
         <odometryTopic>odom</odometryTopic>
         <odometryFrame>odom</odometryFrame>
+
+        <torque>20</torque>
+
 
       </plugin>
 
