@@ -13,10 +13,10 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
     | `rightJoint` | `right_joint` |
     | `wheelSeparation` | `wheel_separation` |
     | `wheelDiameter` | `wheel_diameter` |
+    | `commandTopic` | `command_topic` |
+    | `odometryTopic` | `odometry_topic` |
+    | `odometryFrame` | `odometry_frame` |
     | `wheelTorque` | `max_wheel_torque` |
-    | `wheelTorque` | `max_wheel_torque` |
-
-
 
 ### Example Migration
 # ROS1
@@ -75,10 +75,11 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
         <wheel_separation>0.5380</wheel_separation>
         <wheel_diameter>0.3</wheel_diameter>
         <command_topic>cmd_vel</command_topic>
-        <odometryTopic>odom</odometryTopic>
-        <odometryFrame>odom</odometryFrame>
+        <odometry_topic>odom</odometry_topic>
+        <odometry_frame>odom</odometry_frame>
 
-        <torque>20</torque>
+        <!-- wheelTorque is now max_wheel_torque -->
+        <max_wheel_torque>20</max_wheel_torque>
 
 
       </plugin>
