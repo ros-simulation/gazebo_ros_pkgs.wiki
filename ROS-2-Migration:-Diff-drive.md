@@ -2,24 +2,30 @@
 
 This pages describes the changes the diff drive plugin in gazebo_plugins for ROS 2, including a migration guide.
 
-## gazebo_ros_diff_drive
+### Summary
 
 * `<publishWheelJointState>` has been removed. Use the `gazebo_ros_joint_state_publisher` plugin instead.
-* All SDF parameters are now `snake_cased`:
+* All SDF parameters are now `snake_cased`
+* Use remapping argument to change default topics (`cmd_vel` and `odom`)
 
-    | ROS 1 | ROS 2 |
-    | ----- | ----- |
-    | `leftJoint` | `left_joint` |
-    | `rightJoint` | `right_joint` |
-    | `wheelSeparation` | `wheel_separation` |
-    | `wheelDiameter` | `wheel_diameter` |
-    | `commandTopic` | `command_topic` |
-    | `odometryTopic` | `odometry_topic` |
-    | `odometryFrame` | `odometry_frame` |
-    | `wheelTorque` | `max_wheel_torque` |
+### SDF parameters
+
+| ROS 1 | ROS 2 |
+| ----- | ----- |
+| `leftJoint` | `left_joint` |
+| `rightJoint` | `right_joint` |
+| `wheelSeparation` | `wheel_separation` |
+| `wheelDiameter` | `wheel_diameter` |
+| `odometryFrame` | `odometry_frame` |
+| `wheelTorque` | `max_wheel_torque` |
+| `wheelAcceleration` | `max_wheel_acceleration` |
+| `commandTopic` | `<ros><argument>cmd_vel:=custom_cmd_vel</argument></ros>` |
+| `odometryTopic` | `<ros><argument>odom:=custom_odom</argument></ros>` |
+| `publishWheelJointState` | :x: |
 
 ### Example Migration
-# ROS1
+
+#### ROS1
 ```.xml
     <model name='vehicle'>
       ...
@@ -35,11 +41,12 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
       <plugin name='diff_drive' filename='libgazebo_ros_diff_drive.so'>
         <leftJoint>left_wheel_joint</leftJoint>
         <rightJoint>right_wheel_joint</rightJoint>
-        <wheelSeparation>0.5380</wheelSeparation>
+        <wheelSeparation>1.25</wheelSeparation>
         <wheelDiameter>0.3</wheelDiameter>
         <wheelTorque>20</wheelTorque>
-        <commandTopic>cmd_vel</commandTopic>
-        <odometryTopic>odom</odometryTopic>
+        <wheelAcceleration>1.0</wheelAcceleration>
+        <commandTopic>custom_cmd_vel</commandTopic>
+        <odometryTopic>custom_odom</odometryTopic>
         <odometryFrame>odom</odometryFrame>
         <publishWheelJointState>true</publishWheelJointState>
       </plugin>
@@ -47,7 +54,7 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
     </model>
 ```
 
-# ROS2
+#### ROS2
 ```.xml
     <model name='vehicle'>
       ...
@@ -68,19 +75,25 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
 
 
       <plugin name='diff_drive' filename='libgazebo_ros_diff_drive.so'>
+        <ros>
+          <!-- Set namespace -->
+          <namespace>/demo</namespace>
+
+          <!-- Remap default topics -->
+          <argument>cmd_vel:=cmd_demo</argument>
+          <argument>odom:=odom_demo</argument>
+        </ros>
 
         <!-- Replace camelCase elements with camel_case ones -->
         <left_joint>left_wheel_joint</left_joint>
         <right_joint>right_wheel_joint</right_joint>
-        <wheel_separation>0.5380</wheel_separation>
+        <wheel_separation>1.25</wheel_separation>
         <wheel_diameter>0.3</wheel_diameter>
-        <command_topic>cmd_vel</command_topic>
-        <odometry_topic>odom</odometry_topic>
         <odometry_frame>odom</odometry_frame>
 
-        <!-- wheelTorque is now max_wheel_torque -->
+        <!-- wheelTorque and wheelAcceleration now have max_ prefix -->
         <max_wheel_torque>20</max_wheel_torque>
-
+        <max_acceleration>1.0</max_acceleration>
 
       </plugin>
 
