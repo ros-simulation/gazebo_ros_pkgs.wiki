@@ -17,6 +17,7 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
 | `wheelSeparation` | `wheel_separation` |
 | `wheelDiameter` | `wheel_diameter` |
 | `odometryFrame` | `odometry_frame` |
+| `udpateRate` | `update_rate` |
 | `wheelTorque` | `max_wheel_torque` |
 | `wheelAcceleration` | `max_wheel_acceleration` |
 | `commandTopic` | `<ros><argument>cmd_vel:=custom_cmd_vel</argument></ros>` |
@@ -39,6 +40,7 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
       </joint>
 
       <plugin name='diff_drive' filename='libgazebo_ros_diff_drive.so'>
+        <updateRate>500</updateRate>
         <leftJoint>left_wheel_joint</leftJoint>
         <rightJoint>right_wheel_joint</rightJoint>
         <wheelSeparation>1.25</wheelSeparation>
@@ -85,6 +87,7 @@ This pages describes the changes the diff drive plugin in gazebo_plugins for ROS
         </ros>
 
         <!-- Replace camelCase elements with camel_case ones -->
+        <update_rate>500</update_rate>
         <left_joint>left_wheel_joint</left_joint>
         <right_joint>right_wheel_joint</right_joint>
         <wheel_separation>1.25</wheel_separation>
