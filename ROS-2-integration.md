@@ -49,16 +49,18 @@ N/A
 
 * :heavy_check_mark: [PR #781](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/781) In ROS1, plugins often had SDF fields like ```<odomTopic>``` for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
 
-* :hourglass_flowing_sand: Plugin's usage of `tf_prefix` functionality will be removed, as it was deprecated long ago
+* :heavy_check_mark: Plugin's usage of `tf_prefix` functionality will be removed, as it was deprecated long ago
 
-* :hourglass_flowing_sand: Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
+* :heavy_check_mark: Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
 
-* :hourglass_flowing_sand: Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in Gazebo.
+* :heavy_check_mark: Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in Gazebo.
 
 * :hourglass_flowing_sand: Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
   * `gazebo_ros_depth_camera` and `gazebo_ros_openni_kinect` as `gazebo_ros_depth_camera`, like in PR #757
-  * :construction: [PR #785](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/785) `gazebo_ros_laser`, `gazebo_ros_block_laser`, `gazebo_ros_gpu_laser`, `gazebo_ros_range` as `gazebo_ros_ray_sensor` (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors))
-  * :construction: [PR #793](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/793) `gazebo_ros_imu` will be removed. Users should instead use `gazebo_ros_imu_sensor` which uses gazebo's imu sensor instead of simulating an imu within the plugin. (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Imu-sensors))
+  * :heavy_check_mark: [PR #785](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/785) `gazebo_ros_laser`, `gazebo_ros_block_laser`, `gazebo_ros_gpu_laser`, `gazebo_ros_range` as `gazebo_ros_ray_sensor` (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors))
+  * :heavy_check_mark: [PR #793](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/793) `gazebo_ros_imu` will be removed. Users should instead use `gazebo_ros_imu_sensor` which uses gazebo's imu sensor instead of simulating an imu within the plugin. (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Imu-sensors))
+
+* :hourglass_flowing_sand: Some of `gazebo_plugins/gazebo_ros_utils`'s API will be deprecated in favor of native SDF or Gazebo calls, and other functions will be migrated to `gazebo_ros/utils`. (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-gazebo_ros_utils))
 
 ## :open_file_folder: gazebo_ros
 
@@ -77,9 +79,6 @@ N/A
   ```
    <!-- Optional configurations for a plugin's Node -->
    <ros>
-
-     <!-- Name of node, only use if plugin is one node -->
-     <node_name></node_name>
 
      <!-- Namespace of the node -->
      <namespace></namespace>
