@@ -20,7 +20,7 @@ This is a system plugin which:
 * Forwards command line arguments to `rclcpp::init`
 * Provides the `spawn_entity` ROS service for spawning SDF/URDF models and lights into simulation.
 
-See more details on [ROS 2 Migration: ROS clocks and sim time](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Spawn-and-delete).
+See more details on [ROS 2 Migration: Spawn and delete](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Spawn-and-delete).
 
 
 
