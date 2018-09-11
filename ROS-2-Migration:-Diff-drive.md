@@ -7,16 +7,7 @@ This pages describes the changes the diff drive plugin in `gazebo_plugins` for R
 * `<publishWheelJointState>` has been removed. Use the `gazebo_ros_joint_state_publisher` plugin instead.
 * All SDF parameters are now `snake_cased`
 * Use remapping argument to change default topics (`cmd_vel` and `odom`)
-* Use a QoS profile compatible with [rmw_qos_profile_sensor_data](https://github.com/ros2/rmw/blob/master/rmw/include/rmw/qos_profiles.h#L25) when subscribing to topics published by this plugin, for example:
-    ```.cpp
-    rmw_qos_profile_t qos_profile = rmw_qos_profile_sensor_data;
-    auto sub = node->create_subscription<nav_msgs::msg::Odometry>(
-      "odom",
-      [](const nav_msgs::msg::Odometry::SharedPtr _msg) {
-        // do something;
-      });
-      }, qos_profile);
-    ```
+
 ### SDF parameters
 
 | ROS 1 | ROS 2 |
