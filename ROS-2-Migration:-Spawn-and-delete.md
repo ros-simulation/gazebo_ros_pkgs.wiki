@@ -27,12 +27,12 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 |  | `gazebo_msgs/DeleteModel` | `gazebo_msgs/DeleteEntity` |
 |  | `gazebo_msgs/DeleteLight` | `gazebo_msgs/DeleteEntity` |
 | | |
-| Fields | `model_name` | `name` |
-| | `light_name` | `name` |
+| Fields | `model_name` | `name` (optional) |
+| | `light_name` | `name` (optional) |
 | | `model_xml` | `xml` |
-| | `robot_namespace` | `robot_namespace` |
-| | `initial_pose` | `initial_pose` |
-| | `reference_frame` | `reference_frame` |
+| | `robot_namespace` (optional) | `robot_namespace` (optional) |
+| | `initial_pose` (optional) | `initial_pose` (optional) |
+| | `reference_frame` (optional) | `reference_frame` (optional) |
 
 
 ## Example usage
