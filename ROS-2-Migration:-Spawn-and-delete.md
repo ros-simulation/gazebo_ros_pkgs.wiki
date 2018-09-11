@@ -1,20 +1,20 @@
 # Overview
 
-On ROS 1, services for spawning and deleting models and lights into simulation were provided by the `gazebo_ros_api_plugin`. On ROS 2, this feature is provided by the `gazebo_ros_factory` plugin.
+In ROS 1, services for spawning and deleting models and lights into simulation were provided by the `gazebo_ros_api_plugin`. In ROS 2, this feature is provided by the `gazebo_ros_factory` plugin.
 
-Read more about the migration of `gazebo_ros_api_plugin` on [ROS 2 Migration: gazebo_ros_api_plugin](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-gazebo_ros_api_plugin).
+Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: gazebo_ros_api_plugin](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-gazebo_ros_api_plugin).
 
 ## Summary
 
-* All spawn and delete service topics and messages have been renamed to better reflect the functionality, by including the word "entity, which encompasses both models and lights in Gazebo.
+* All spawn and delete service topics and messages have been renamed to better reflect the functionality, by including the word "entity", which encompasses both models and lights in Gazebo.
 
 * There are no longer two separate services to spawn SDF and URDF files. Both are handled by the same service.
 
-* On ROS 1, the `model_name` field was required on the `SpawnModel` service. On ROS 2, the `name` field is optional:
+* In ROS 1, the `model_name` field was required in the `SpawnModel` service. In ROS 2, the `name` field is optional:
     * If set, the service will fail to spawn an entity if there's already an entity with this name
     * If not set, the service won't check whether the name is already used. In case it is, Gazebo will automatically append numbers to the entity name.
 
-* On ROS 1, there were two separate services for deleting models and lights, which called the same Gazebo service under the hood. On ROS 2, deleting both models and lights can be done with the same service.
+* In ROS 1, there were two separate services for deleting models and lights, which called the same Gazebo service under the hood. In ROS 2, deleting both models and lights can be done with the same service.
 
 |    | ROS 1 | ROS 2 |
 | -- | ----- | ----- |
@@ -58,7 +58,7 @@ Now try this URDF robot:
 
 ### `name` field when spawning
 
-Notice that since the `name` field was set on all examples above, the entity's name in the XML description (`will_be_ignored`) is always ignored.
+Notice that since the `name` field was set in all examples above, the entity's name in the XML description (`will_be_ignored`) is always ignored.
 
 Let's try to spawn another model without setting the `name` field. Run the following command a few times:
 
@@ -68,11 +68,11 @@ You'll see that the first model spawned is called `another_model`, and subsequen
 
 ### `robot_namespace` field when spawning
 
-Just like in ROS 1, on ROS 2 the service provides the option of adding / changing the ROS namespace for all `gazebo_ros`-powered plugins in the entity being spawned.
+Just like in ROS 1, in ROS 2 the service provides the option of adding / changing the ROS namespace for all `gazebo_ros`-powered plugins in the entity being spawned.
 
-However, note that while the convention on ROS 1 was to have a `<robotNamespace>` tag under `<plugin>`, on ROS 2, a `<ros><namespace>` tag is added instead.
+However, note that while the convention in ROS 1 was to have a `<robotNamespace>` tag under `<plugin>`, in ROS 2, a `<ros><namespace>` tag is added instead.
 
-This change shouldn't affect developers who are *calling* the service, but it may affect *plugin developers* who are relying on the `<robotNamespace>` tag in their own plugins. When porting your plugins to ROS 2, be sure to let `gazebo_ros::Node` handle the namespace for you and remove code that expects `<robotNamespace>`
+This change shouldn't affect developers who are *calling* the service, but it may affect *plugin developers* who are relying on the `<robotNamespace>` tag in their own plugins. When porting your plugins to ROS 2, be sure to let `gazebo_ros::Node` handle the namespace for you and remove code that expects `<robotNamespace>`.
 
 ### Delete models
 
