@@ -18,12 +18,12 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 
 |    | ROS 1 | ROS 2 |
 | -- | ----- | ----- |
-| Topics | `spawn_sdf_model` | `spawn_entity` |
+| Service names | `spawn_sdf_model` | `spawn_entity` |
 |  | `spawn_urdf_model` | `spawn_entity` |
 |  | `delete_model` | `delete_entity` |
 |  | `delete_light` | `delete_entity` |
 | | |
-| Services | `gazebo_msgs/SpawnModel` | `gazebo_msgs/SpawnEntity` |
+| Service types | `gazebo_msgs/SpawnModel` | `gazebo_msgs/SpawnEntity` |
 |  | `gazebo_msgs/DeleteModel` | `gazebo_msgs/DeleteEntity` |
 |  | `gazebo_msgs/DeleteLight` | `gazebo_msgs/DeleteEntity` |
 | | |
