@@ -30,6 +30,9 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 | Fields | `model_name` | `name` |
 | | `light_name` | `name` |
 | | `model_xml` | `xml` |
+| | `robot_namespace` | `robot_namespace` |
+| | `initial_pose` | `initial_pose` |
+| | `reference_frame` | `reference_frame` |
 
 
 ## Example usage
