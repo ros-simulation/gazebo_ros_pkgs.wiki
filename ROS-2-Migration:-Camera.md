@@ -4,7 +4,20 @@ This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2
 
 ## gazebo_ros_camera
 
-TODO
+### SDF parameters
+
+| ROS 1 | ROS 2 |
+| ----- | ----- |
+| `imageTopicName` | `<ros><argument>image_raw:=custom_image_raw</argument></ros>` |
+| `cameraInfoTopicName` | `<ros><argument>camera_info:=custom_camera_info</argument></ros>` |
+| `hackBaseline` | `hack_baseline` |
+| `distortionK1` | `distortion_k1` |
+| `distortionK2` | `distortion_k2` |
+| `distortionK3` | `distortion_k3` |
+| `distortionT1` | `distortion_t1` |
+| `distortionT2` | `distortion_t2` |
+| `cameraName` | `camera_name` |
+| `udpateRate` | :x: |
 
 ## gazebo_ros_camera_utils
 
