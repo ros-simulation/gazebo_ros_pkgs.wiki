@@ -14,6 +14,8 @@ This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2
 
 * **Update rate**: set the rate on the sensor.
 
+* **TF Frame ID**: The use of tf prefixes has been [deprecated entirely](http://wiki.ros.org/tf2/Migration#Removal_of_support_for_tf_prefix). The TF frame will by default be the name of the link the sensor is attached to, but may be overridden by setting the ```<frame_name>``` tag.
+
 ### SDF parameters
 
 | ROS 1 | ROS 2 |
@@ -21,6 +23,7 @@ This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2
 | `imageTopicName` | `<ros><argument>image_raw:=custom_image_raw</argument></ros>` |
 | `cameraInfoTopicName` | `<ros><argument>camera_info:=custom_camera_info</argument></ros>` |
 | `cameraName` | `camera_name` |
+| `frameName` | `frame_name` |
 | `hackBaseline` | `hack_baseline` |
 | `autoDistortion` | :x: |
 | `distortionK1` | :x: |
