@@ -4,19 +4,30 @@ This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2
 
 ## gazebo_ros_camera
 
+* **Topic names**: they should be given by remapping arguments inside `<ros>`, so `<imageTopicName>` and `<cameraInfoTopicName>` are deprecated.
+
+* **Distortion**: On ROS1, distortion had to either be:
+    * duplicated between the camera sensor and the plugin
+    * or the `<auto_distortion>` flag had to be set to true so the plugin would use the distortion from the sensor
+
+    On ROS2, all these flags are deprecated, and the distortion from the camera is always used.
+
+* **Update rate**: set the rate on the sensor.
+
 ### SDF parameters
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
 | `imageTopicName` | `<ros><argument>image_raw:=custom_image_raw</argument></ros>` |
 | `cameraInfoTopicName` | `<ros><argument>camera_info:=custom_camera_info</argument></ros>` |
-| `hackBaseline` | `hack_baseline` |
-| `distortionK1` | `distortion_k1` |
-| `distortionK2` | `distortion_k2` |
-| `distortionK3` | `distortion_k3` |
-| `distortionT1` | `distortion_t1` |
-| `distortionT2` | `distortion_t2` |
 | `cameraName` | `camera_name` |
+| `hackBaseline` | `hack_baseline` |
+| `autoDistortion` | :x: |
+| `distortionK1` | :x: |
+| `distortionK2` | :x: |
+| `distortionK3` | :x: |
+| `distortionT1` | :x: |
+| `distortionT2` | :x: |
 | `udpateRate` | :x: |
 
 ## gazebo_ros_camera_utils
