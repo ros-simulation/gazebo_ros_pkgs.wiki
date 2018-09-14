@@ -16,12 +16,15 @@ This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2
 
 * **TF Frame ID**: The use of tf prefixes has been [deprecated entirely](http://wiki.ros.org/tf2/Migration#Removal_of_support_for_tf_prefix). The TF frame will by default be the name of the link the sensor is attached to, but may be overridden by setting the ```<frame_name>``` tag.
 
+* **Namespaces**: ROS 1 used a combination of 2 tags to set the node's namespace: ```<robotNamespace>```/`<cameraName>`. On ROS 2, the namespace is [given by](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros) ```<ros><namespace>my_namespace</namespace></ros>``` and `<camera_name>` is prepended to all the advertized topics, but is not part of the namespace.
+
 ### SDF parameters
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
 | `imageTopicName` | `<ros><argument>image_raw:=custom_image_raw</argument></ros>` |
 | `cameraInfoTopicName` | `<ros><argument>camera_info:=custom_camera_info</argument></ros>` |
+| `robotNamespace` | ```<ros><namespace>my_namespace</namespace></ros>``` |
 | `cameraName` | `camera_name` |
 | `frameName` | `frame_name` |
 | `hackBaseline` | `hack_baseline` |
