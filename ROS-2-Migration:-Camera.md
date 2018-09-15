@@ -62,20 +62,95 @@ Some of the problems with the ROS 1 approach were:
 No additional changes.
 
 ### Example Migration
+
 # ROS1
-```
-  <sensor name="my_camera" type="camera">
-    <plugin name="my_camera_plugin" filename="libgazebo_ros_camera.so">
-    </plugin>
-  </sensor>
+```.xml
+  <link name="link_name">
+    ...
+    <sensor type="camera" name="sensor_name">
+      ...
+      <always_on>0</always_on>
+      <update_rate>1</update_rate>
+
+      <camera name="camera_name">
+        ...
+        <distortion>
+          <k1>0.1</k1>
+          <k2>0.2</k2>
+          <k3>0.3</k3>
+          <p1>0.4</p1>
+          <p2>0.5</p2>
+          <center>0.5 0.5</center>
+        </distortion>
+      </camera>
+
+      <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
+        <alwaysOn>true</alwaysOn>
+        <updateRate>0.0</updateRate>
+        <robotNamespace>custom_ns</robot_namespace>
+        <cameraName>custom_camera</cameraName>
+        <imageTopicName>custom_image</imageTopicName>
+        <cameraInfoTopicName>custom_info</cameraInfoTopicName>
+        <frameName>custom_frame</frameName>
+        <hackBaseline>0.07</hackBaseline>
+        <distortionK1>0.1</distortionK1>
+        <distortionK2>0.2</distortionK2>
+        <distortionK3>0.3</distortionK3>
+        <distortionT1>0.5</distortionT1>
+        <distortionT2>0.5</distortionT2>
+      </plugin>
+    </sensor>
+  </link>
 ```
 
 # ROS2
-```
-  <sensor name="my_camera" type="camera">
-    <plugin name="my_camera_plugin" filename="libgazebo_ros_camera.so">
-    </plugin>
-  </sensor>
+```.xml
+      <link name="link_name">
+        ...
+        <sensor type="camera" name="sensor_name">
+          ...
+
+          <!-- Set always_on only sensor, not on plugin -->
+          <always_on>0</always_on>
+
+          <!-- Set update_rate only sensor, not on plugin -->
+          <update_rate>1</update_rate>
+
+          <camera name="camera_name">
+            ...
+            <distortion>
+              <k1>0.1</k1>
+              <k2>0.2</k2>
+              <k3>0.3</k3>
+              <p1>0.4</p1>
+              <p2>0.5</p2>
+              <center>0.5 0.5</center>
+            </distortion>
+          </camera>
+
+          <!-- Use camera, not camera_triggered -->
+          <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
+            <!-- Change namespace, camera name and topics so:
+                 * Images are published to: /custom_ns/custom_camera/custom_image
+                 * Camera info is published to: /custom_ns/custom_camera/custom_info 
+            -->
+            <ros>
+              <namespace>custom_ns</namespace>
+              <argument>image_raw:=custom_img</argument>
+              <argument>camera_info:=custom_info</argument>
+            </ros>
+
+            <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
+            <camera_name>custom_camera</camera_name>
+
+            <!-- Set TF frame name. If empty, defaults to link name (i.e. "link_name") -->
+            <frame_name>custom_frame</frame_name>
+
+            <hack_baseline>0.07</hack_baseline>
+
+            <!-- No need to repeat distortion parameters or to set autoDistortion -->
+          </plugin>
+        </sensor>
 ```
 
 ## gazebo_ros_triggered_camera
@@ -155,8 +230,11 @@ No additional changes.
 
           <!-- Use camera, not camera_triggered -->
           <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
-            <!-- Change namespace, camera name and trigger topic so published topic is 
-                 /custom_ns/custom_camera/custom_trigger -->
+            <!-- Change namespace, camera name and topics so:
+                 * Images are published to: /custom_ns/custom_camera/custom_image
+                 * Camera info is published to: /custom_ns/custom_camera/custom_info 
+                 * Trigger is received on: /custom_ns/custom_camera/custom_trigger 
+            -->
             <ros>
               <namespace>custom_ns</namespace>
               <argument>image_raw:=custom_img</argument>
@@ -175,6 +253,7 @@ No additional changes.
 
             <hack_baseline>0.07</hack_baseline>
 
+            <!-- No need to repeat distortion parameters or to set autoDistortion -->
           </plugin>
         </sensor>
 ```
