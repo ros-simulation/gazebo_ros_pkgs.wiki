@@ -5,8 +5,13 @@ This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2
 # Table of Contents
 1. [Deprecation of gazebo_ros_camera_utils](#gazebo_ros_camera_utils)
 1. [Shared Migration Steps](#Shared)
+    1. [SDF Parameters](#sdf_parameters)
 1. [Additional steps for gazebo_ros_camera](#gazebo_ros_camera)
-1. [Additional steps for gazebo_ros_camera](#gazebo_ros_camera)
+1. [Additional steps for gazebo_ros_triggered_camera](#gazebo_ros_triggered_camera)
+1. [Additional steps for gazebo_ros_multi_camera](#gazebo_ros_multi_camera)
+1. [Additional steps for gazebo_ros_triggered_multi_camera](#gazebo_ros_triggered_multi_camera)
+1. [Additional steps for gazebo_ros_depth_camera](#gazebo_ros_depth_camera)
+1. [Additional steps for gazebo_ros_openni_kinect](#gazebo_ros_openni_kinect)
 
 ## gazebo_ros_camera_utils
 
@@ -18,9 +23,7 @@ Some of the problems with the ROS 1 approach were:
 
 1. `GazeboRosCameraUtils`, instead of being a thin base class which only provided functionality which is common among plugins, would also provide features that some inherited classes wouldn't use, like triggering. So we might as well expose this functionality in a single plugin and reduce code duplication.
 
-# Shared
-
-## gazebo_ros_camera
+## Shared
 
 * **Topic names**: they should be given by remapping arguments inside `<ros>`, so `<imageTopicName>` and `<cameraInfoTopicName>` are deprecated.
 
@@ -53,6 +56,10 @@ Some of the problems with the ROS 1 approach were:
 | `distortionT1` | :x: |
 | `distortionT2` | :x: |
 | `udpateRate` | :x: |
+
+## gazebo_ros_camera
+
+No additional changes.
 
 ### Example Migration
 # ROS1
@@ -92,14 +99,6 @@ TODO
   </sensor>
 ```
 
-## gazebo_ros_depth_camera
-
-TODO
-
-## gazebo_ros_openni_kinect
-
-TODO
-
 ## gazebo_ros_multi_camera
 
 TODO
@@ -109,3 +108,10 @@ TODO
 TODO
 
 
+## gazebo_ros_depth_camera
+
+TODO
+
+## gazebo_ros_openni_kinect
+
+TODO
