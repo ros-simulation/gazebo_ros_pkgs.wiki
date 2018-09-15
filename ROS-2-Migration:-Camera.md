@@ -2,6 +2,24 @@
 
 This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2, including a guide to migrate.
 
+# Table of Contents
+1. [Deprecation of gazebo_ros_camera_utils](#gazebo_ros_camera_utils)
+1. [Shared Migration Steps](#Shared)
+1. [Additional steps for gazebo_ros_camera](#gazebo_ros_camera)
+1. [Additional steps for gazebo_ros_camera](#gazebo_ros_camera)
+
+## gazebo_ros_camera_utils
+
+On ROS 1, this file provided the class `GazeboRosCameraUtils`, which served as a base class for several plugins. On ROS 2, the functionality which used to be provided by this class is now provided directly by `gazebo_ros_camera`, which can be configured via SDF to behave like the plugins which used to depend on camera utils.
+
+Some of the problems with the ROS 1 approach were:
+
+1. Plugins had multiple inheritance, from `GazeboRosCameraUtils` and `CameraPlugin`, and had to copy inherited variables like `parentSensor` between these classes.
+
+1. `GazeboRosCameraUtils`, instead of being a thin base class which only provided functionality which is common among plugins, would also provide features that some inherited classes wouldn't use, like triggering. So we might as well expose this functionality in a single plugin and reduce code duplication.
+
+# Shared
+
 ## gazebo_ros_camera
 
 * **Topic names**: they should be given by remapping arguments inside `<ros>`, so `<imageTopicName>` and `<cameraInfoTopicName>` are deprecated.
@@ -36,28 +54,24 @@ This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2
 | `distortionT2` | :x: |
 | `udpateRate` | :x: |
 
-## gazebo_ros_camera_utils
+### Example Migration
+# ROS1
+```
+  <sensor name="my_camera" type="camera">
+    <plugin name="my_camera_plugin" filename="libgazebo_ros_camera.so">
+    </plugin>
+  </sensor>
+```
 
-TODO
-
-## gazebo_ros_depth_camera
-
-TODO
-
-
-## gazebo_ros_openni_kinect
-
-TODO
+# ROS2
+```
+  <sensor name="my_camera" type="camera">
+    <plugin name="my_camera_plugin" filename="libgazebo_ros_camera.so">
+    </plugin>
+  </sensor>
+```
 
 ## gazebo_ros_triggered_camera
-
-TODO
-
-## gazebo_ros_multi_camera
-
-TODO
-
-## gazebo_ros_triggered_multi_camera
 
 TODO
 
@@ -77,3 +91,21 @@ TODO
     </plugin>
   </sensor>
 ```
+
+## gazebo_ros_depth_camera
+
+TODO
+
+## gazebo_ros_openni_kinect
+
+TODO
+
+## gazebo_ros_multi_camera
+
+TODO
+
+## gazebo_ros_triggered_multi_camera
+
+TODO
+
+
