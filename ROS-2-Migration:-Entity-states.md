@@ -10,6 +10,8 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 
 * There are no longer separate services to get / set link and model states. Both are handled by the same service, which now also handles lights.
 
+* Not that the header sequence field (`header.seq`) has been [deprecated in ROS 1](https://discourse.ros.org/t/is-the-sequence-number-in-header-message-deprecated/1528/3) for a while and is not present in ROS 2, so it's not being populated anymore.
+
 |    | ROS 1 | ROS 2 |
 | -- | ----- | ----- |
 | Service names | `get_model_state` | `get_entity_state` |
