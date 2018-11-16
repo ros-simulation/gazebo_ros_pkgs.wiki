@@ -6,11 +6,15 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 
 ## Summary
 
-* All spawn and delete service topics and messages have been renamed to better reflect the functionality, by including the word "entity", which encompasses models, links and lights in Gazebo.
+* All service topics and messages have been renamed to better reflect the functionality, by including the word "entity", which encompasses models, links and lights in Gazebo.
 
 * There are no longer separate services to get / set link and model states. Both are handled by the same service, which now also handles lights.
 
 * Not that the header sequence field (`header.seq`) has been [deprecated in ROS 1](https://discourse.ros.org/t/is-the-sequence-number-in-header-message-deprecated/1528/3) for a while and is not present in ROS 2, so it's not being populated anymore.
+
+* The `Get` and `Set` services had inconsistent fields for the name of the relative entity. This has been standardized to `relative_frame`.
+
+* The `Get` services' responses had duplicate information from `Set`. To reduce duplication, the same message is now used on both services. This means that now some fields of the `Get` response are one level deeper, that is, what used to be `res.pose` is now `res.state.pose`.
 
 |    | ROS 1 | ROS 2 |
 | -- | ----- | ----- |
@@ -30,3 +34,4 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 | | |
 | Fields | `model_name` | `name`|
 | | `link_name` | `name` |
+| | `relative_entity_name` | `relative_frame` |
