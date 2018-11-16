@@ -19,9 +19,17 @@ This is a system plugin which:
 
 * Forwards command line arguments to `rclcpp::init`
 * Provides the `spawn_entity` ROS service for spawning SDF/URDF models and lights into simulation.
+* Provides the `delete_entity` ROS service for deleting models and lights from simulation.
 
 See more details on [ROS 2 Migration: Spawn and delete](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Spawn-and-delete).
 
+## gazebo_ros_state
 
+This is a world plugin which:
+
+* Provides the `get_entity_state` ROS service for querying the pose and twist of models, links and lights in simulation.
+* Provides the `set_entity_state` ROS service for setting the pose and twist of models, links and lights in simulation.
+
+See more details on [ROS 2 Migration: Entity states](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Entity-states).
 
 
