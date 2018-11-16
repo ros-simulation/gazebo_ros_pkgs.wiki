@@ -6,9 +6,11 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 
 ## Summary
 
-* All service topics and messages have been renamed to better reflect the functionality, by including the word "entity", which encompasses models, links and lights in Gazebo.
+* Service topics and messages have been renamed to better reflect the functionality, by including the word "entity", which encompasses models, links and lights in Gazebo.
 
 * There are no longer separate services to get / set link and model states. Both are handled by the same service, which now also handles lights.
+
+* There used to be a duplicate topic and service for each entity type to set state, for example `set_model_state` was both a topic and a service. Now there are only services.
 
 * Not that the header sequence field (`header.seq`) has been [deprecated in ROS 1](https://discourse.ros.org/t/is-the-sequence-number-in-header-message-deprecated/1528/3) for a while and is not present in ROS 2, so it's not being populated anymore.
 
