@@ -12,11 +12,11 @@ These guidelines are meant to make sure that:
 
 ## Guidelines
 
-High level:
+### High level
 
 * Delete the old files / parts of files from `.ros1_unported`
 
-In the code:
+### In the code
 
 * Follow ROS 2's [style guidelines](https://index.ros.org/doc/ros2/Developer-Guide/#id1).
 * Remove all `ifdefs` for `GAZEBO_MAJOR_VERSION` for Gazebo 8 and below.
@@ -25,18 +25,20 @@ In the code:
 * Avoid using `boost`, migrate to `std` types whenever possible, such as `std::mutex`, `std::bind`, `std::shared_ptr`...
 * Double-check if all member variables are actually being used, and need to be held as member variables.
 * Remove `<robotNamespace>` tags. Instead, use `<ros><namespace>`.
-* Remove any SDF tags to set topic names, such as `<odomTopic>`. Instead, use remapping rules like `<argument>odom:=custom_odom</argument>`.
-* Remove `tf_prefix` usage, since it is deprecated.
+* Remove any SDF tags to set topic names, such as `<odomTopic>`. Instead, use remapping rules like `<ros><argument>odom:=custom_odom</argument></ros>`.
+* Remove `tf_prefix` usage, since it is [deprecated](http://wiki.ros.org/hydro/Migration#tf2.2BAC8-Migration.Removal_of_support_for_tf_prefix).
 * Remove `<updateRate>` tags from sensors, since that can be set directly in the sensor.
-* Remove `<gaussianNoise>` tags from sensors and use noise from Gazebo instead.
+* `<gaussianNoise>`:
+    * In sensors: Remove tags and use noise from [SDFormat](http://sdformat.org/spec?ver=1.6&elem=sensor#camera_noise) and [gazebo::sensors](http://gazebosim.org/api/dev/classgazebo_1_1sensors_1_1GaussianNoiseModel.html) instead.
+    * Elsewhere: Use Ignition Math's [Random number generator](https://ignitionrobotics.org/api/math/6.0/classignition_1_1math_1_1Rand.html).
 * Use the new [conversion](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/ros2/gazebo_ros/include/gazebo_ros/conversions) functions instead of manually converting types.
 
-Testing:
+### Testing
 
 * Make sure all tests and linters pass, by running `colcon test`
 * Add a basic test for the plugin. You should be able to start from one of the [tests for plugins already ported](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/ros2/gazebo_plugins/test).
 
-Documentation:
+### Documentation
 
 * Document all functions and member variables, even if they're not documented in ROS 1.
 * Add usage documentation to the header, see the [other plugins](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/ros2/gazebo_plugins/include/gazebo_plugins) for examples.
