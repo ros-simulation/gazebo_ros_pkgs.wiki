@@ -10,6 +10,11 @@ This is a system plugin which:
 
 * Forwards command line arguments to `rclcpp::init`
 * Publishes sim time on `/clock`
+* Offers the following services:
+    * `reset_world`
+    * `reset_simulation`
+    * `pause_physics`
+    * `unpause_physics`
 
 See more details on [ROS 2 Migration: ROS clocks and sim time](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-ROS-Clocks-and-sim-time).
 
