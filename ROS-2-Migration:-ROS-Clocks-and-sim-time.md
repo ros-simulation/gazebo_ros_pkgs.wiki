@@ -1,5 +1,18 @@
 # Overview
+
 This pages describes simulation time in ROS 2, which works very similarly to simulation time in ROS 1.
+
+While on ROS 1 all time functionality was provided by a system plugin called `gazebo_ros_api_plugin`, on ROS 2, it's been moved to a plugin called `gazebo_ros_init`.
+
+These are the provided interfaces:
+
+Name | Message / Service | Definition | Description
+-- | -- | -- | --
+`/clock` | Message | `rosgraph_msgs::msg::Clock` | Publishes simulation time.
+`pause_physics` | Service | `std_srvs::srv::Empty` | Pauses simulation.
+`unpause_physics` | Service | `std_srvs::srv::Empty` | Unpauses simulation.
+`reset_simulation` | Service | `std_srvs::srv::Empty` | Reset time and model states.
+`reset_world` | Service | `std_srvs::srv::Empty` | Reset model states.
 
 ## Sim time
 As in ROS 1, nodes in ROS 2 can be configured to use _ROS time_, which is fed by an external source publishing to the `/clock` topic, such as a simulator or data playback.
@@ -24,3 +37,37 @@ The publisher's Quality of Service settings are configured with a queue depth of
 
 No messages will be published to the `/clock` topic if the simulation is paused (this is the same in ROS 1).
 Subscribers can opt to receive the previously-published time message(s) when the simulation is paused by requesting transient local durability in their Quality of Service settings.
+
+## Time commands
+
+Gazebo must be launched with the `gazebo_ros_init` plugin for features like pausing and resetting to be enabled.
+
+You can try it as follows:
+
+1. Launch Gazebo:
+
+    `gazebo -s libgazebo_ros_init.so`
+
+1. On a new terminal, echo simulation time and see it is increasing:
+
+    `ros2 topic echo /clock`
+
+1. On a new terminal, request pause and note that sim time stops increasing:
+
+    `ros2 service call /pause_physics std_srvs/Empty`
+
+1. Then request unpause and note that sim time starts increasing again:
+
+    `ros2 service call /unpause_physics std_srvs/Empty`
+
+1. Now request to reset simulation and see that time returns to zero:
+
+    `ros2 service call /reset_simulation std_srvs/Empty`
+
+1. To test the `reset_world` service, first insert a box in simulation using the Gazebo GUI's top toolbar.
+
+1. We want the box to move, so let's delete the ground plane by right-clicking it on the left menu and choosing delete. The box will start falling.
+
+1. Now we can reset the box's pose, but not sim time, as follows. Note how the box comes back up and starts falling again:
+
+    `ros2 service call /reset_world std_srvs/Empty`
