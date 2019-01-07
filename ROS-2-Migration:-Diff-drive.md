@@ -20,6 +20,7 @@ This pages describes the changes the diff drive plugin in `gazebo_plugins` for R
 | `udpateRate` | `update_rate` |
 | `wheelTorque` | `max_wheel_torque` |
 | `wheelAcceleration` | `max_wheel_acceleration` |
+| `publishOdom` | `publish_odom` |
 | `commandTopic` | `<ros><argument>cmd_vel:=custom_cmd_vel</argument></ros>` |
 | `odometryTopic` | `<ros><argument>odom:=custom_odom</argument></ros>` |
 | `publishWheelJointState` | :x: |
