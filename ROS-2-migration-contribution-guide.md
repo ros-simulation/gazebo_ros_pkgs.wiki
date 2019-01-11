@@ -22,7 +22,7 @@ These guidelines are meant to make sure that:
 * Remove all `ifdefs` for `GAZEBO_MAJOR_VERSION` for Gazebo 8 and below.
 * Use the PIMPL pattern, see for example how the `GazeboRosTemplate` plugin has a [GazeboRosTemplatePrivate](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/e18bbab59c725ec33ef089bb7f599d4c38b5e7d6/gazebo_plugins/src/gazebo_ros_template.cpp#L25) class.
 * Use `gazebo_ros::Node` instead of `rclcpp::Node`, and pass it the `sdf::ElementPtr` as shown in [this example](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/e18bbab59c725ec33ef089bb7f599d4c38b5e7d6/gazebo_plugins/src/gazebo_ros_template.cpp#L49).
-* Avoid using `boost`, migrate to `std` types whenever possible, such as `std::mutex`, `std::bind`, `std::shared_ptr`...
+* Avoid using `boost`, migrate to `std` types whenever possible, such as `std::mutex`, `std::bind`, `std::shared_ptr`... Boost should only be used when it can't be avoided, like when it comes from Gazebo's API.
 * Double-check if all member variables are actually being used, and need to be held as member variables.
 * Remove `<robotNamespace>` tags. Instead, use `<ros><namespace>`.
 * Remove any SDF tags to set topic names, such as `<odomTopic>`. Instead, use remapping rules like `<ros><argument>odom:=custom_odom</argument></ros>`.
