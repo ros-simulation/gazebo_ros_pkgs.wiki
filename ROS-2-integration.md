@@ -4,16 +4,16 @@
 
 This document contains the current design of the integration between Gazebo and ROS 2.
 
-* The currently targeted versions are Gazebo 9 and ROS Bouncy.
-* The code will live in the `ros2` branch of this repository.
-* This is currently under active development and this document is being updated over time. Comments are welcome on [issue #512](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/512).
+* The targeted Gazebo version is Gazebo 9
+* Support for ROS Crystal is in the `crystal` branch and the `ros2` branch holds the code for the ROS 2 version under development.
+* This is currently under development and this document is being updated over time. Comments are welcome on [issue #512](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/512).
 
 ### Highlights
 
-* `gazebo_ros_api_plugin` will be broken into smaller, optional plugins.
+* `gazebo_ros_api_plugin` is being broken into smaller, optional plugins.
 * Gazebo-ROS plugins can be loaded at runtime even if Gazebo wasn't launched with a specific `SystemPlugin`.
 * Common SDF parameters across plugins to set things like namespace and remapping rules.
-* More to come!
+* See more on [this tutorial](http://gazebosim.org/tutorials?tut=ros2_overview&cat=connect_ros).
 
 ## :open_file_folder: gazebo_dev
 
@@ -33,13 +33,14 @@ N/A
 
 ### Migration notes
 
-N/A
+* All messages from ROS 1 have been kept the same so they can be used with the [ros1_bridge](https://github.com/ros2/ros1_bridge).
+* As plugins are migrated, new messages may be created to support new use cases. For example, the [SpawnModel](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/crystal/gazebo_msgs/srv/SpawnModel.srv) service is deprecated and the new [SpawnEntity](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/crystal/gazebo_msgs/srv/SpawnEntity.srv) service should be used instead.
 
 ## :open_file_folder: gazebo_plugins
 
 **Description**: Robot-independent Gazebo plugins for sensors, motors and dynamic reconfigurable components.
 
-**Status**: :hourglass_flowing_sand: Pending
+**Status**: :hourglass_flowing_sand: Partially ported
 
 ### Migration notes
 
@@ -49,11 +50,11 @@ N/A
 
 * :heavy_check_mark: [PR #781](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/781) In ROS1, plugins often had SDF fields like ```<odomTopic>``` for setting the topic name of its output. In ROS2, this will be handled in the ```gazebo_ros::Node``` implementation using remapping rules (see [gazebo_ros](#migration-notes-3)).
 
-* :heavy_check_mark: Plugin's usage of `tf_prefix` functionality will be removed, as it was deprecated long ago
+* :heavy_check_mark: Plugin's usage of `tf_prefix` functionality will be removed, as it has been [deprecated since Hydro](http://wiki.ros.org/hydro/Migration#tf2.2BAC8-Migration.Removal_of_support_for_tf_prefix).
 
 * :heavy_check_mark: Sensor plugins will remove ```<updateRate>``` tags, as this functionality is better handled by setting the update rate in the sensor SDF.
 
-* :heavy_check_mark: Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already by added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in Gazebo.
+* :heavy_check_mark: Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already be added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in Gazebo.
 
 * :hourglass_flowing_sand: Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
   * :hourglass_flowing_sand: `gazebo_ros_depth_camera` and `gazebo_ros_openni_kinect` as `gazebo_ros_depth_camera`, like in [PR #757](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/757).
@@ -66,7 +67,7 @@ N/A
 
 **Description**: Provides ROS plugins that offer message and service publishers for interfacing with Gazebo through ROS.
 
-**Status**: :construction: Under development
+**Status**: :hourglass_flowing_sand: Partially ported
 
 ### Migration notes
 
@@ -100,7 +101,7 @@ N/A
 
 * :hourglass_flowing_sand: On ROS 1, launch files made use of a few [bash scripts](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_ros/scripts) to setup environment variables and load plugins before running Gazebo executables. On ROS 2, launch files are not XML-based anymore, but Python-based. This means we can embed the logic which was previously on these bash scripts into the launch files themselves.
 
-* :hourglass_flowing_sand: It is possible that having one ROS Node per plugin will add too much overhead. See [issue #797](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/797)
+* :heavy_check_mark: [PR #804](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/804) It is possible that having one ROS Node per plugin will add too much overhead. Applications that don't mind sharing a node across plugins can use the `gazebo_ros::Node::Get()` function to get a node that is shared among plugins.
 
 ## :open_file_folder: gazebo_ros_control
 
