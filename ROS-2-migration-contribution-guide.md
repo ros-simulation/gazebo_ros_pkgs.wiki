@@ -32,6 +32,8 @@ These guidelines are meant to make sure that:
     * In sensors: Remove tags and use noise from [SDFormat](http://sdformat.org/spec?ver=1.6&elem=sensor#camera_noise) and [gazebo::sensors](http://gazebosim.org/api/dev/classgazebo_1_1sensors_1_1GaussianNoiseModel.html) instead.
     * Elsewhere: Use Ignition Math's [Random number generator](https://ignitionrobotics.org/api/math/6.0/classignition_1_1math_1_1Rand.html).
 * Use the new [conversion](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/ros2/gazebo_ros/include/gazebo_ros/conversions) functions instead of manually converting types.
+* When porting messages and services, remove `status_message` fields, which would be better suited for console logging.
+* Use `nullptr` instead of `NULL`
 
 ### Testing
 
