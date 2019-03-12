@@ -2,7 +2,7 @@ Thank you in advance for helping to port `gazebo_plugins` from ROS 1 to ROS 2! T
 
 > Note that this is a **guide for contributors** - for a guide on how to migrate to **use** `gazebo_ros_pkgs` with ROS 2, see the specific guide in the [wiki](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki).
 
-You can check [#512](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/512) to see which plugins haven't been ported yet.
+You can check [#512](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/512) and [#779](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/779) to see which plugins haven't been ported yet.
 
 These guidelines are meant to make sure that:
 
