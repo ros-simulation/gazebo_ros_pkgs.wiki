@@ -38,6 +38,26 @@ The publisher's Quality of Service settings are configured with a queue depth of
 No messages will be published to the `/clock` topic if the simulation is paused (this is the same in ROS 1).
 Subscribers can opt to receive the previously-published time message(s) when the simulation is paused by requesting transient local durability in their Quality of Service settings.
 
+### Clock rate
+
+By default, the `/clock` topic is published at 10 Hz. The `publish_rate` parameter can be used to configure that.
+
+For example, given the following parameter file (`params.yaml`):
+
+```
+gazebo:
+    ros__parameters:
+        publish_rate: 1.0
+```
+
+And starting Gazebo as follows:
+
+`gazebo -s libgazebo_ros_init.so __params:=/tmp/params.yaml`
+
+It can be checked that the rate is now 1 Hz:
+
+`ros2 topic hz /clock`
+
 ## Time commands
 
 Gazebo must be launched with the `gazebo_ros_init` plugin for features like pausing and resetting to be enabled.
