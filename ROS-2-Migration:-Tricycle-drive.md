@@ -1,6 +1,6 @@
 # Overview
 
-This pages describes the changes in the tricycle drive plugin in `gazebo_plugins` for ROS 2, including a migration guide.
+This page describes the changes in the tricycle drive plugin in `gazebo_plugins` for ROS 2, including a migration guide.
 
 ### Summary
 
