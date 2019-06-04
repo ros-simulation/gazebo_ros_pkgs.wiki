@@ -1,6 +1,6 @@
 # Overview
 
-This pages describes the changes the camera plugins in `gazebo_plugins` for ROS2, including a guide to migrate.
+This pages describes the changes for the camera plugins in `gazebo_plugins` for ROS2, including a guide to migrate.
 
 # Table of Contents
 1. [Deprecation of gazebo_ros_camera_utils](#gazebo_ros_camera_utils)
@@ -266,11 +266,238 @@ TODO
 
 TODO
 
-
 ## gazebo_ros_depth_camera
 
-TODO
+### Additional changes:
+* **Topic names**: they should be given by remapping arguments inside `<ros>`, so `<depthImageTopicName>`, `<depthImageCameraInfoTopicName` and `<pointCloudTopicName>` are deprecated.
+
+### SDF parameters
+
+| ROS 1 | ROS 2 |
+| ----- | ----- |
+| `depthImageTopicName` | `<ros><argument>custom_cam/image_depth:=custom_depth_raw</argument></ros>` |
+| `depthImageCameraInfoTopicName` | `<ros><argument>custom_cam/camera_info_depth:=custom_camera_info</argument></ros>` |
+| `pointCloudTopicName` | `<ros><argument>custom_cam/points:=custom_points</argument></ros>` |
+| `pointCloudCutoff` | `min_depth` |
+
+### Example Migration
+
+# ROS1
+```.xml
+  <link name="link_name">
+    ...
+    <sensor type="camera" name="sensor_name">
+      ...
+      <always_on>0</always_on>
+      <update_rate>1</update_rate>
+
+      <camera name="camera_name">
+        ...
+        <distortion>
+          <k1>0.1</k1>
+          <k2>0.2</k2>
+          <k3>0.3</k3>
+          <p1>0.4</p1>
+          <p2>0.5</p2>
+          <center>0.5 0.5</center>
+        </distortion>
+      </camera>
+
+      <plugin name="camera_controller" filename="libgazebo_ros_depth_camera.so">
+        <alwaysOn>true</alwaysOn>
+        <!-- Keep this zero, update_rate will control the frame rate -->
+        <updateRate>0.0</updateRate>
+        <cameraName>camera1</cameraName>
+        <imageTopicName>custom_image</imageTopicName>
+        <cameraInfoTopicName>custom_info_raw</cameraInfoTopicName>
+        <depthImageTopicName>custom_image_depth</depthImageTopicName>
+        <depthImageCameraInfoTopicName>custom_info_depth</depthImageCameraInfoTopicName>
+        <pointCloudTopicName>custom_points</pointCloudTopicName>
+        <frameName>camera_link</frameName>
+
+        <pointCloudCutoff>0.001</pointCloudCutoff>
+        <hackBaseline>0.07</hackBaseline>
+        <distortionK1>0.0</distortionK1>
+        <distortionK2>0.0</distortionK2>
+        <distortionK3>0.0</distortionK3>
+        <distortionT1>0.0</distortionT1>
+        <distortionT2>0.0</distortionT2>
+      </plugin>
+    </sensor>
+  </link>
+```
+
+# ROS2
+```.xml
+      <link name="link_name">
+        ...
+        <sensor type="camera" name="sensor_name">
+          ...
+
+          <!-- Set always_on only sensor, not on plugin -->
+          <always_on>0</always_on>
+
+          <!-- Set update_rate only sensor, not on plugin -->
+          <update_rate>1</update_rate>
+
+          <camera name="camera_name">
+            ...
+            <distortion>
+              <k1>0.1</k1>
+              <k2>0.2</k2>
+              <k3>0.3</k3>
+              <p1>0.4</p1>
+              <p2>0.5</p2>
+              <center>0.5 0.5</center>
+            </distortion>
+          </camera>
+
+          <plugin name="plugin_name" filename="libgazebo_ros_depth_camera.so">
+            <!-- Change namespace, camera name and topics so:
+                 * Raw images are published to: /custom_ns/custom_camera/custom_image
+                 * Depth images are published to: /custom_ns/custom_camera/custom_image_depth
+                 * Raw image camera info is published to: /custom_ns/custom_camera/custom_info_raw
+                 * Depth image camera info is published to: /custom_ns/custom_camera/custom_info_depth
+                 * Point cloud is published to: /custom_ns/custom_camera/custom_points 
+            -->
+            <ros>
+              <namespace>custom_ns</namespace>
+              <argument>custom_camera/image_raw:=custom_camera/custom_image</argument>
+              <argument>custom_camera/image_depth:=custom_camera/custom_image_depth</argument>
+              <argument>custom_camera/camera_info_raw:=custom_camera/custom_info_raw</argument>
+              <argument>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</argument>
+              <argument>custom_camera/points:=custom_camera/custom_points</argument>
+            </ros>
+
+            <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
+            <camera_name>custom_camera</camera_name>
+
+            <!-- Set TF frame name. If empty, defaults to link name (i.e. "link_name") -->
+            <frame_name>custom_frame</frame_name>
+
+            <hack_baseline>0.07</hack_baseline>
+
+            <!-- No need to repeat distortion parameters or to set autoDistortion -->
+
+             <min_depth>0.001</min_depth>
+          </plugin>
+        </sensor>
+```
 
 ## gazebo_ros_openni_kinect
 
-TODO
+### Additional changes:
+
+* Instead of using a different plugin, use `gazebo_ros_depth_camera`.
+
+### SDF parameters (in addition to `gazebo_ros_depth_camera`)
+
+| ROS 1 | ROS 2 |
+| ----- | ----- |
+| `pointCloudCutoffMax` | `max_depth` |
+
+### Example Migration
+
+# ROS1
+```.xml
+  <link name="link_name">
+    ...
+    <sensor type="camera" name="sensor_name">
+      ...
+      <always_on>0</always_on>
+      <update_rate>1</update_rate>
+
+      <camera name="camera_name">
+        ...
+        <distortion>
+          <k1>0.1</k1>
+          <k2>0.2</k2>
+          <k3>0.3</k3>
+          <p1>0.4</p1>
+          <p2>0.5</p2>
+          <center>0.5 0.5</center>
+        </distortion>
+      </camera>
+
+      <plugin name="camera_controller" filename="libgazebo_ros_openni_kinect.so">
+        <alwaysOn>true</alwaysOn>
+        <!-- Keep this zero, update_rate will control the frame rate -->
+        <updateRate>0.0</updateRate>
+        <cameraName>camera1</cameraName>
+        <imageTopicName>custom_image</imageTopicName>
+        <cameraInfoTopicName>custom_info_raw</cameraInfoTopicName>
+        <depthImageTopicName>custom_image_depth</depthImageTopicName>
+        <depthImageCameraInfoTopicName>custom_info_depth</depthImageCameraInfoTopicName>
+        <pointCloudTopicName>custom_points</pointCloudTopicName>
+        <frameName>camera_link</frameName>
+
+        <pointCloudCutoff>0.001</pointCloudCutoff>
+        <pointCloudCutoffMax>300.0</pointCloudCutoffMax>
+        <hackBaseline>0.07</hackBaseline>
+        <distortionK1>0.0</distortionK1>
+        <distortionK2>0.0</distortionK2>
+        <distortionK3>0.0</distortionK3>
+        <distortionT1>0.0</distortionT1>
+        <distortionT2>0.0</distortionT2>
+      </plugin>
+    </sensor>
+  </link>
+```
+
+# ROS2
+```.xml
+      <link name="link_name">
+        ...
+        <sensor type="camera" name="sensor_name">
+          ...
+
+          <!-- Set always_on only sensor, not on plugin -->
+          <always_on>0</always_on>
+
+          <!-- Set update_rate only sensor, not on plugin -->
+          <update_rate>1</update_rate>
+
+          <camera name="camera_name">
+            ...
+            <distortion>
+              <k1>0.1</k1>
+              <k2>0.2</k2>
+              <k3>0.3</k3>
+              <p1>0.4</p1>
+              <p2>0.5</p2>
+              <center>0.5 0.5</center>
+            </distortion>
+          </camera>
+
+          <plugin name="plugin_name" filename="libgazebo_ros_depth_camera.so">
+            <!-- Change namespace, camera name and topics so:
+                 * Raw images are published to: /custom_ns/custom_camera/custom_image
+                 * Depth images are published to: /custom_ns/custom_camera/custom_image_depth
+                 * Raw image camera info is published to: /custom_ns/custom_camera/custom_info_raw
+                 * Depth image camera info is published to: /custom_ns/custom_camera/custom_info_depth
+                 * Point cloud is published to: /custom_ns/custom_camera/custom_points 
+            -->
+            <ros>
+              <namespace>custom_ns</namespace>
+              <argument>custom_camera/image_raw:=custom_camera/custom_image</argument>
+              <argument>custom_camera/image_depth:=custom_camera/custom_image_depth</argument>
+              <argument>custom_camera/camera_info_raw:=custom_camera/custom_info_raw</argument>
+              <argument>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</argument>
+              <argument>custom_camera/points:=custom_camera/custom_points</argument>
+            </ros>
+
+            <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
+            <camera_name>custom_camera</camera_name>
+
+            <!-- Set TF frame name. If empty, defaults to link name (i.e. "link_name") -->
+            <frame_name>custom_frame</frame_name>
+
+            <hack_baseline>0.07</hack_baseline>
+
+            <!-- No need to repeat distortion parameters or to set autoDistortion -->
+
+             <min_depth>0.001</min_depth>
+             <max_depth>300.0</max_depth>
+          </plugin>
+        </sensor>
+
