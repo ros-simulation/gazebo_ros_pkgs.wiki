@@ -55,7 +55,7 @@ Some of the problems with the ROS 1 approach were:
 | `distortionK3` | :x: |
 | `distortionT1` | :x: |
 | `distortionT2` | :x: |
-| `udpateRate` | :x: |
+| `updateRate` | :x: |
 
 ## gazebo_ros_camera
 
@@ -269,6 +269,7 @@ TODO
 ## gazebo_ros_depth_camera
 
 ### Additional changes:
+* Instead of using a different plugin, use gazebo_ros_camera and set `<sensor_type>` as depth.
 * **Topic names**: they should be given by remapping arguments inside `<ros>`, so `<depthImageTopicName>`, `<depthImageCameraInfoTopicName` and `<pointCloudTopicName>` are deprecated.
 
 ### SDF parameters
@@ -392,7 +393,7 @@ TODO
 
 * Instead of using a different plugin, use `gazebo_ros_camera`.
 
-### SDF parameters (in addition to `gazebo_ros_camera`)
+### SDF parameters
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
