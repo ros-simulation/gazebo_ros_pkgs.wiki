@@ -286,7 +286,7 @@ TODO
 ```.xml
   <link name="link_name">
     ...
-    <sensor type="camera" name="sensor_name">
+    <sensor type="depth" name="sensor_name">
       ...
       <always_on>0</always_on>
       <update_rate>1</update_rate>
@@ -331,7 +331,7 @@ TODO
 ```.xml
       <link name="link_name">
         ...
-        <sensor type="camera" name="sensor_name">
+        <sensor type="depth" name="sensor_name">
           ...
 
           <!-- Set always_on only sensor, not on plugin -->
@@ -352,7 +352,7 @@ TODO
             </distortion>
           </camera>
 
-          <plugin name="plugin_name" filename="libgazebo_ros_depth_camera.so">
+          <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
             <!-- Change namespace, camera name and topics so:
                  * Raw images are published to: /custom_ns/custom_camera/custom_image
                  * Depth images are published to: /custom_ns/custom_camera/custom_image_depth
@@ -364,10 +364,12 @@ TODO
               <namespace>custom_ns</namespace>
               <argument>custom_camera/image_raw:=custom_camera/custom_image</argument>
               <argument>custom_camera/image_depth:=custom_camera/custom_image_depth</argument>
-              <argument>custom_camera/camera_info_raw:=custom_camera/custom_info_raw</argument>
+              <argument>custom_camera/camera_info:=custom_camera/custom_info_raw</argument>
               <argument>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</argument>
               <argument>custom_camera/points:=custom_camera/custom_points</argument>
             </ros>
+
+            <sensor_type>depth</sensor_type>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
             <camera_name>custom_camera</camera_name>
@@ -388,9 +390,9 @@ TODO
 
 ### Additional changes:
 
-* Instead of using a different plugin, use `gazebo_ros_depth_camera`.
+* Instead of using a different plugin, use `gazebo_ros_camera`.
 
-### SDF parameters (in addition to `gazebo_ros_depth_camera`)
+### SDF parameters (in addition to `gazebo_ros_camera`)
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
@@ -402,7 +404,7 @@ TODO
 ```.xml
   <link name="link_name">
     ...
-    <sensor type="camera" name="sensor_name">
+    <sensor type="depth" name="sensor_name">
       ...
       <always_on>0</always_on>
       <update_rate>1</update_rate>
@@ -448,7 +450,7 @@ TODO
 ```.xml
       <link name="link_name">
         ...
-        <sensor type="camera" name="sensor_name">
+        <sensor type="depth" name="sensor_name">
           ...
 
           <!-- Set always_on only sensor, not on plugin -->
@@ -469,7 +471,7 @@ TODO
             </distortion>
           </camera>
 
-          <plugin name="plugin_name" filename="libgazebo_ros_depth_camera.so">
+          <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
             <!-- Change namespace, camera name and topics so:
                  * Raw images are published to: /custom_ns/custom_camera/custom_image
                  * Depth images are published to: /custom_ns/custom_camera/custom_image_depth
@@ -481,10 +483,12 @@ TODO
               <namespace>custom_ns</namespace>
               <argument>custom_camera/image_raw:=custom_camera/custom_image</argument>
               <argument>custom_camera/image_depth:=custom_camera/custom_image_depth</argument>
-              <argument>custom_camera/camera_info_raw:=custom_camera/custom_info_raw</argument>
+              <argument>custom_camera/camera_info:=custom_camera/custom_info_raw</argument>
               <argument>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</argument>
               <argument>custom_camera/points:=custom_camera/custom_points</argument>
             </ros>
+
+            <sensor_type>depth</sensor_type>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
             <camera_name>custom_camera</camera_name>
