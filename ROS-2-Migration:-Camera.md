@@ -8,8 +8,8 @@ This pages describes the changes for the camera plugins in `gazebo_plugins` for 
     1. [SDF Parameters](#sdf_parameters)
 1. [Additional steps for gazebo_ros_camera](#gazebo_ros_camera)
 1. [Additional steps for gazebo_ros_triggered_camera](#gazebo_ros_triggered_camera)
-1. [Additional steps for gazebo_ros_multi_camera](#gazebo_ros_multi_camera)
-1. [Additional steps for gazebo_ros_triggered_multi_camera](#gazebo_ros_triggered_multi_camera)
+1. [Additional steps for gazebo_ros_multicamera](#gazebo_ros_multicamera)
+1. [Additional steps for gazebo_ros_triggered_multicamera](#gazebo_ros_triggered_multicamera)
 1. [Additional steps for gazebo_ros_depth_camera](#gazebo_ros_depth_camera)
 1. [Additional steps for gazebo_ros_openni_kinect](#gazebo_ros_openni_kinect)
 
@@ -258,18 +258,97 @@ No additional changes.
         </sensor>
 ```
 
-## gazebo_ros_multi_camera
+## gazebo_ros_multicamera
 
-TODO
+### Additional changes:
+* Instead of using a different plugin, use gazebo_ros_camera and set `<sensor_type>` as 2.
+* Multi camera is no longer limited to 2 cameras as in ROS1.
+* Topic names: they should be given by remapping arguments inside `<ros>`.
+* The image topic name by default is as follows: /namespace/camera_name(common)/camera(individual)/image_raw
+* The camera info topic name by default is as follows: /namespace/camera_name(common)/camera(individual)/camera_info
 
-## gazebo_ros_triggered_multi_camera
+### SDF parameters
 
-TODO
+| ROS 1 | ROS 2 |
+| ----- | ----- |
+| `imageTopicName` | `<ros><argument>custom_cam/cam_name/image_raw:=custom_image_raw</argument></ros>` |
+| `cameraInfoTopicName` | `<ros><argument>custom_cam/cam_name/camera_info_:=custom_camera_info</argument></ros>` |
+
+### Example Migration
+
+# ROS1
+```.xml
+  <link name="link_name">
+    ...
+    <sensor type="multicamera" name="stereo_camera">
+      <update_rate>30.0</update_rate>
+      <camera name="left">
+        ...
+      </camera>
+      <camera name="right">
+        ...
+      </camera>
+      <plugin name="stereo_camera_controller" filename="libgazebo_ros_multicamera.so">
+        <alwaysOn>true</alwaysOn>
+        <updateRate>0.0</updateRate>
+        <cameraName>multisense_sl/camera</cameraName>
+        <imageTopicName>image_raw</imageTopicName>
+        <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+        <frameName>left_camera_optical_frame</frameName>
+      </plugin>
+    </sensor>
+  </link>
+```
+
+# ROS2
+```.xml
+      <link name="link_name">
+
+        <sensor type="multicamera" name="sensor_name">
+          <camera name="left">
+            ...
+          </camera>
+          <camera name="right">
+            ...
+          </camera>
+
+          <!-- Set update_rate only sensor, not on plugin -->
+          <update_rate>1</update_rate>
+
+          <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
+            <!-- Change namespace, camera name and topics so:
+                 * Left images are published to: /custom_ns/custom_camera/left/custom_image
+                 * Right images are published to: /custom_ns/custom_camera/right/custom_image
+                 * Left camera info is published to: /custom_ns/custom_camera/left/custom_camera_info
+                 * Right camera info is published to: /custom_ns/custom_camera/right/custom_camera_info
+            -->
+            <ros>
+              <namespace>custom_ns</namespace>
+              <!-- topics need to be prefixed with camera_name for remapping -->
+              <argument>custom_camera/left/image_raw:=custom_camera/left/custom_image</argument>
+              <argument>custom_camera/right/image_raw:=custom_camera/right/custom_image</argument>
+              <argument>custom_camera/left/camera_info:=custom_camera/left/custom_camera_info</argument>
+              <argument>custom_camera/right/camera_info:=custom_camera/right/custom_camera_info</argument>
+            </ros>
+
+            <camera_name>custom_camera</camera_name>
+
+            <sensor_type>2</sensor_type>
+            <frame_name>left_camera_optical_frame</frameName>
+          </plugin>
+        </sensor>
+```
+
+## gazebo_ros_triggered_multicamera
+
+### Additional changes:
+* Instead of using a different plugin, use `gazebo_ros_camera` as [gazebo_ros_multicamera](#gazebo_ros_multicamera) and pass `<triggered>true</triggered>` flag.
+* The trigger topic can be changed by remapping: `<ros><argument>image_trigger:=image_trigger_test</argument></ros>`
 
 ## gazebo_ros_depth_camera
 
 ### Additional changes:
-* Instead of using a different plugin, use gazebo_ros_camera and set `<sensor_type>` as depth.
+* Instead of using a different plugin, use gazebo_ros_camera and set `<sensor_type>` as 0.
 * **Topic names**: they should be given by remapping arguments inside `<ros>`, so `<depthImageTopicName>`, `<depthImageCameraInfoTopicName` and `<pointCloudTopicName>` are deprecated.
 
 ### SDF parameters
@@ -370,7 +449,7 @@ TODO
               <argument>custom_camera/points:=custom_camera/custom_points</argument>
             </ros>
 
-            <sensor_type>depth</sensor_type>
+            <sensor_type>0</sensor_type>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
             <camera_name>custom_camera</camera_name>
