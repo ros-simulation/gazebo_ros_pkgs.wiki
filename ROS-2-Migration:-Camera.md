@@ -12,6 +12,7 @@ This pages describes the changes for the camera plugins in `gazebo_plugins` for 
 1. [Additional steps for gazebo_ros_triggered_multicamera](#gazebo_ros_triggered_multicamera)
 1. [Additional steps for gazebo_ros_depth_camera](#gazebo_ros_depth_camera)
 1. [Additional steps for gazebo_ros_openni_kinect](#gazebo_ros_openni_kinect)
+1. [gazebo_ros_prosilica](#gazebo_ros_prosilica)
 
 ## gazebo_ros_camera_utils
 
@@ -584,4 +585,6 @@ No additional changes.
              <max_depth>300.0</max_depth>
           </plugin>
         </sensor>
-
+```
+## gazebo_ros_prosilica
+:warning:  deprecated
