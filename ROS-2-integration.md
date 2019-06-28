@@ -5,7 +5,10 @@
 This document contains the current design of the integration between Gazebo and ROS 2.
 
 * The targeted Gazebo version is Gazebo 9
-* Support for ROS Crystal is in the `crystal` branch and the `ros2` branch holds the code for the ROS 2 version under development.
+* Supported ROS 2 versions:
+    * Crystal in the `crystal` branch 
+    * Dashing in the `dashing` branch
+    * The `ros2` branch holds the code for the ROS 2 version under development.
 * This is currently under development and this document is being updated over time. Comments are welcome on [issue #512](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/512).
 
 ### Highlights
