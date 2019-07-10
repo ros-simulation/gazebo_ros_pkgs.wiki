@@ -20,8 +20,6 @@ This pages describes the changes in the bumper plugin in `gazebo_plugins` for RO
 #### ROS1
 ```.xml
   <plugin name="plugin_name" filename="libgazebo_ros_bumper.so">
-    <alwaysOn>true</alwaysOn>
-    <updateRate>200</updateRate>
     <bumperTopicName>bumper_demo</bumperTopicName>
     <frameName>world</frameName>
   </plugin>
