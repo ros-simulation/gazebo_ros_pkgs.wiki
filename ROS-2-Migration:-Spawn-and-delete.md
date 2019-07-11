@@ -93,3 +93,34 @@ You can delete the sun light, for example, as follows:
 
 * The ROS 1 version of the spawn service relied on a lot of custom code which used TinyXml to parse SDF and URDF files and update their values before sending a Gazebo factory message. The ROS 2 version is significantly shorter because it leverages the SDFormat library's parser to load both SDF and URDF files and manipulate their values.
 
+# Spawn Entity Node
+
+In ROS1, `gazebo_ros` provided a node `spawn_model` to spawn a model in Gazebo. In ROS2, similar functionalities are offered by `spawn_entity.py`. `Model` has been renamed to `Entity` as `SpawnModel` service has been renamed to [`SpawnEntity`](#Summary)
+
+## Summary
+* `urdf` or `sdf` arguments are no longer required.
+* Functionalities of `set_model_configuration` and `DeleteEntity` on shutdown are not supported currently.
+
+## Arguments
+| ROS 1 | ROS 2 |
+| ----- | ----- |
+| `urdf` | :x: | 
+| `sdf` | :x: | 
+| `model` | `entity` | 
+| `joints`| not supported currently |
+| `bond`| not supported currently |
+| `wait` | won't work until `model_states` is ported |
+
+All other arguments remain the same. Only the default value of `gazebo_namespace` has been changed from `gazebo` to empty.
+
+### Example Migration
+
+#### ROS1
+```.xml
+rosrun gazebo_ros spawn_model -model mymodel -urdf -x 0 -y 0 -z 0 -file /path/to/model/file 
+```
+
+#### ROS2
+```.xml
+ros2 run gazebo_ros spawn_entity.py -entity myentity -x 0 -y 0 -z 0 -file /path/to/entity/file
+```
