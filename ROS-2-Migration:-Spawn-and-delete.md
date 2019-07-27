@@ -100,6 +100,7 @@ In ROS1, `gazebo_ros` provided a node `spawn_model` to spawn a model in Gazebo. 
 ## Summary
 * `urdf` or `sdf` arguments are no longer required.
 * Functionalities of `set_model_configuration` and `DeleteEntity` on shutdown are not supported currently.
+* `unpause` requires the `gazebo_ros_init` plugin to be loaded.
 
 ## Arguments
 | ROS 1 | ROS 2 |
@@ -124,3 +125,18 @@ rosrun gazebo_ros spawn_model -model mymodel -urdf -x 0 -y 0 -z 0 -file /path/to
 ```.xml
 ros2 run gazebo_ros spawn_entity.py -entity myentity -x 0 -y 0 -z 0 -file /path/to/entity/file
 ```
+
+### Other examples
+
+From `sdtin`:
+
+```.xml
+cat /path/to/entity/file | ros2 run gazebo_ros spawn_entity.py -entity myentity -x 0 -y 0 -z 0 -stdin
+```
+
+From the model database:
+
+```.xml
+ros2 run gazebo_ros spawn_entity.py -entity TheArm -x 10 -y 10 -z 10 -R 0.1 -P 0.2 -Y 0.3 -database simple_arm
+```
+
