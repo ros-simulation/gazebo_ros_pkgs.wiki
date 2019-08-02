@@ -34,6 +34,9 @@ These guidelines are meant to make sure that:
 * Use the new [conversion](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/ros2/gazebo_ros/include/gazebo_ros/conversions) functions instead of manually converting types.
 * When porting messages and services, remove `status_message` fields, which would be better suited for console logging.
 * Use `nullptr` instead of `NULL`
+* Use terms that match Gazebo and SDF concepts, i.e.:
+    * API that refers to links should use the word "link" instead of "body"
+    * API that works for any entity, such as models and lights, should use "entity" instead of "model"
 
 ### Testing
 
