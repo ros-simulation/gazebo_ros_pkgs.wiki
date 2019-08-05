@@ -6,7 +6,7 @@ This pages describes the changes in the joint pose trajectory plugin in `gazebo_
 * Service `set_joint_trajectory` has been deprecated as it was already non-functional for the past distros. 
 * Disabling physics is no longer supported as it used to disable the physics for the whole world which is not ideal.
 * `tf_prefix` is no longer supported.
-* set_joint_trajectory topic can now be changed using remapping arguments.
+* `set_joint_trajectory` topic can now be changed using remapping arguments.
 
 ### SDF parameters
 
