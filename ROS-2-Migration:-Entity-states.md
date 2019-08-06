@@ -6,7 +6,6 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 
 :hourglass: *TODO*: The following still haven't been migrated:
 
-  * `model_states` topic and `ModelStates` message
   * `link_states` topic and `LinkStates` message
   * `WorldState` message (the message type exists but doesn't seem to be used anywhere)
 
@@ -38,8 +37,10 @@ Read more about the migration of `gazebo_ros_api_plugin` at [ROS 2 Migration: ga
 |  | `gazebo_msgs/SetModelState` | `gazebo_msgs/SetEntityState` |
 |  | `gazebo_msgs/SetLinkState` | `gazebo_msgs/SetEntityState` |
 | | |
+| Topic names | `model_states` | `model_states` |
 | Message types | `gazebo_msgs/ModelState` | `gazebo_msgs/EntityState` |
 |  | `gazebo_msgs/LinkState` | `gazebo_msgs/EntityState` |
+|  | `gazebo_msgs/ModelStates` | `gazebo_msgs/ModelStates` |
 | | |
 | Fields | `model_name` | `name`|
 | | `link_name` | `name` |
