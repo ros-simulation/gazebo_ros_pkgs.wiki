@@ -5,8 +5,7 @@ This pages describes the changes in the vacuum gripper plugin in `gazebo_plugins
 
 * All SDF parameters are now `snake_cased`
 * Use remapping argument to change default topic and service name(`grasping` and `switch`)
-* `<max_distance>` and `<min_distance>` allow adjusting the range of the applied vacuum force
-* `<max_force>` allows adjusting the maximum force the vacuum can apply on an object.
+* `<max_distance>` allows adjusting the range of the applied vacuum force
 * A list of entities can be specified which are required to be unaffected by the vacuum force using `<fixed>`. Multiple entities can be specified using `<fixed>` multiple times. 
 
 ### SDF parameters
@@ -55,10 +54,6 @@ This pages describes the changes in the vacuum gripper plugin in `gazebo_plugins
 
       <!-- Max and min distance to attract entities -->
       <max_distance>10.0</max_distance>
-      <min_distance>0.01</min_distance>
-
-      <!-- Max force applied while attracting entities -->
-      <max_force>2</max_force>
 
       <!-- List of entities to be not attracted by the gripper -->
       <fixed>ground_plane</fixed>
