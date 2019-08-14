@@ -117,26 +117,41 @@ All other arguments remain the same. Only the default value of `gazebo_namespace
 ### Example Migration
 
 #### ROS1
-```.xml
+
+```.bash
 rosrun gazebo_ros spawn_model -model mymodel -urdf -x 0 -y 0 -z 0 -file /path/to/model/file 
 ```
 
 #### ROS2
-```.xml
+
+```.bash
 ros2 run gazebo_ros spawn_entity.py -entity myentity -x 0 -y 0 -z 0 -file /path/to/entity/file
 ```
 
 ### Other examples
 
-From `sdtin`:
+#### From `sdtin`
 
-```.xml
-cat /path/to/entity/file | ros2 run gazebo_ros spawn_entity.py -entity myentity -x 0 -y 0 -z 0 -stdin
+```.bash
+cat /path/to/entity/file | ros2 run gazebo_ros spawn_entity.py -entity new_model -x 0 -y 0 -z 0 -stdin
 ```
 
-From the model database:
+#### From the model database
 
-```.xml
+```.bash
 ros2 run gazebo_ros spawn_entity.py -entity TheArm -x 10 -y 10 -z 10 -R 0.1 -P 0.2 -Y 0.3 -database simple_arm
 ```
 
+#### From a topic
+
+First start the spawn node. It will wait until there are messages on the topic:
+
+```.bash
+ros2 run gazebo_ros spawn_entity.py -entity a_ball -topic /robot_description
+```
+
+Publish a message with the robot description:
+
+```.bash
+ros2 topic pub -1 --qos-durability transient_local /robot_description 'std_msgs/String' '{data: "<?xml version=\"1.0\" ?><robot name=\"will_be_ignored\"><link name=\"link\"><visual><geometry><sphere radius=\"1.0\"/></geometry></visual><inertial><mass value=\"1\"/><inertia ixx=\"1\" ixy=\"0.0\" ixz=\"0.0\" iyy=\"1\" iyz=\"0.0\" izz=\"1\"/></inertial></link></robot>"}'
+```
