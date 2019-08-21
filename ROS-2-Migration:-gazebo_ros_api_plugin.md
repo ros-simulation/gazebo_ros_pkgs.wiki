@@ -38,13 +38,13 @@ This is a world plugin which:
 
 See more details on [ROS 2 Migration: Entity states](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Entity-states).
 
-## gazebo_ros_effort
+## gazebo_ros_force_system
 
 This is a system plugin which:
 
-* Provides the `apply_body_wrench` ROS service for applying force and torque to links.
-* Provides the `clear_body_wrenches` ROS service for deleting all applied forces and torques on links.
+* Provides the `apply_link_wrench` ROS service for applying force and torque to links.
+* Provides the `clear_link_wrenches` ROS service for deleting all applied forces and torques on links.
 * Provides the `apply_joint_effort` ROS service for applying force on joints.
-* Provides the `clear_joint_forces` ROS service for deleting all applied forces on joints.
+* Provides the `clear_joint_efforts` ROS service for deleting all applied forces on joints.
 
 See more details on [ROS 2 Migration: Body Wrench and Joint Effort](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Body-Wrench-and-Joint-Effort).
