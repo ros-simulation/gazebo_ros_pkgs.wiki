@@ -262,7 +262,7 @@ No additional changes.
 ## gazebo_ros_multicamera
 
 ### Additional changes:
-* Instead of using a different plugin, use gazebo_ros_camera and set `<sensor_type>` as 2.
+* Instead of using a different plugin, use gazebo_ros_camera.
 * Multi camera is no longer limited to 2 cameras as in ROS1.
 * Topic names: they should be given by remapping arguments inside `<ros>`.
 * The image topic name by default is as follows: /namespace/camera_name(common)/camera(individual)/image_raw
@@ -334,7 +334,6 @@ No additional changes.
 
             <camera_name>custom_camera</camera_name>
 
-            <sensor_type>2</sensor_type>
             <frame_name>left_camera_optical_frame</frameName>
           </plugin>
         </sensor>
