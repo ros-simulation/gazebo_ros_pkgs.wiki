@@ -6,6 +6,7 @@ This pages describes the changes in the bumper plugin in `gazebo_plugins` for RO
 * All SDF parameters are now `snake_cased`
 * Use remapping argument to change default topic (`bumper_states`)
 * `tf_prefix` is no longer supported.
+* The indexing in contact messages now start with 1 instead of 0.
 
 ### SDF parameters
 
