@@ -349,7 +349,7 @@ No additional changes.
 ## gazebo_ros_depth_camera
 
 ### Additional changes:
-* Instead of using a different plugin, use gazebo_ros_camera and set `<sensor_type>` as 0.
+* Instead of using a different plugin, use `gazebo_ros_camera`.
 * **Topic names**: they should be given by remapping arguments inside `<ros>`, so `<depthImageTopicName>`, `<depthImageCameraInfoTopicName` and `<pointCloudTopicName>` are deprecated.
 
 ### SDF parameters
