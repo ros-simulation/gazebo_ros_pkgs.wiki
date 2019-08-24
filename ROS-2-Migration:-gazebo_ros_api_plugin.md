@@ -48,3 +48,7 @@ This is a system plugin which:
 * Provides the `clear_joint_efforts` ROS service for deleting all applied forces on joints.
 
 See more details on [ROS 2 Migration: Body Wrench and Joint Effort](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Body-Wrench-and-Joint-Effort).
+
+## gazebo_ros_properties
+
+:hourglass: *TODO* `@shiveshkhaitan` Document
