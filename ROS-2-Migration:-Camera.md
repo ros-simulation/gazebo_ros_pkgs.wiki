@@ -449,8 +449,6 @@ No additional changes.
               <argument>custom_camera/points:=custom_camera/custom_points</argument>
             </ros>
 
-            <sensor_type>0</sensor_type>
-
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
             <camera_name>custom_camera</camera_name>
 
@@ -567,8 +565,6 @@ No additional changes.
               <argument>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</argument>
               <argument>custom_camera/points:=custom_camera/custom_points</argument>
             </ros>
-
-            <sensor_type>depth</sensor_type>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
             <camera_name>custom_camera</camera_name>
