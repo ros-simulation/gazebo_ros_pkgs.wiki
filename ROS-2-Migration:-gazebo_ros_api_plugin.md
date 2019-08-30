@@ -52,3 +52,12 @@ See more details on [ROS 2 Migration: Body Wrench and Joint Effort](https://gith
 ## gazebo_ros_properties
 
 :hourglass: *TODO* `@shiveshkhaitan` Document
+
+* Services:
+    * `get_model_properties`
+    * `get_joint_properties`
+    * `get_link_properties`
+    * `get_light_properties`
+    * `set_joint_properties`
+    * `set_link_properties`
+    * `set_light_properties`
