@@ -40,7 +40,9 @@ Subscribers can opt to receive the previously-published time message(s) when the
 
 ### Clock rate
 
-By default, the `/clock` topic is published at 10 Hz. The `publish_rate` parameter can be used to configure that.
+On ROS 1, the clock publish rate was controller by the `pub_clock_frequency` parameter on `gazebo_ros_api_plugin`.
+
+On ROS 2, by default, the `/clock` topic is published at 10 Hz. The `publish_rate` parameter can be used to configure that.
 
 For example, given the following parameter file (`params.yaml`):
 
