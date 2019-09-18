@@ -12,7 +12,7 @@ Melodic | 2.8.x
 
 ## ROS 2
 
-ROS 3 distros use major version 3. The minor is _usually_ bumped for each new distro.
+ROS 2 distros use major version 3. The minor is _usually_ bumped for each new distro.
 
 Distro | Versions
 -- | --
