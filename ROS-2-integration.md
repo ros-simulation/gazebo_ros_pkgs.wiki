@@ -43,7 +43,7 @@ N/A
 
 **Description**: Robot-independent Gazebo plugins for sensors, motors and dynamic reconfigurable components.
 
-**Status**: :hourglass_flowing_sand: Partially ported
+**Status**: :heavy_check_mark: Done
 
 ### Migration notes
 
@@ -59,18 +59,18 @@ N/A
 
 * :heavy_check_mark: Sensor plugins will remove noise functionality (such as the ```<gaussianNoise>``` tag), as noise can already be added in the gazebo sensor SDF. ROS Messages which have covariance attributes will be filled with the noise set in Gazebo.
 
-* :hourglass_flowing_sand: Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
-  * :hourglass_flowing_sand: `gazebo_ros_depth_camera` and `gazebo_ros_openni_kinect` as `gazebo_ros_depth_camera`, like in [PR #757](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/757).
+* :heavy_check_mark: Plugins with very similar functionality will be merged into one, with configuration options to get the desired features:
+  * :heavy_check_mark: `gazebo_ros_camera`, `gazebo_ros_triggered_camera`, `gazebo_ros_multicamera`, `gazebo_ros_triggered_multicamera`, `gazebo_ros_depth_camera` and `gazebo_ros_openni_kinect` as `gazebo_ros_camera`
   * :heavy_check_mark: [PR #785](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/785) `gazebo_ros_laser`, `gazebo_ros_block_laser`, `gazebo_ros_gpu_laser`, `gazebo_ros_range` as `gazebo_ros_ray_sensor` (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors))
   * :heavy_check_mark: [PR #793](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/793) `gazebo_ros_imu` will be removed. Users should instead use `gazebo_ros_imu_sensor` which uses gazebo's imu sensor instead of simulating an imu within the plugin. (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Imu-sensors))
 
-* :hourglass_flowing_sand: Some of `gazebo_plugins/gazebo_ros_utils`'s API will be deprecated in favor of native SDF or Gazebo calls, and other functions will be migrated to `gazebo_ros/utils`. (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-gazebo_ros_utils))
+* :heavy_check_mark: Some of `gazebo_plugins/gazebo_ros_utils`'s API will be deprecated in favor of native SDF or Gazebo calls, and other functions will be migrated to `gazebo_ros/utils`. (See [migration page](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-gazebo_ros_utils))
 
 ## :open_file_folder: gazebo_ros
 
 **Description**: Provides ROS plugins that offer message and service publishers for interfacing with Gazebo through ROS.
 
-**Status**: :hourglass_flowing_sand: Partially ported
+**Status**: :heavy_check_mark: Done
 
 ### Migration notes
 
@@ -100,9 +100,9 @@ N/A
 
 * :heavy_check_mark: [PR #776](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/776) In the ROS1 version of `gazebo_ros`, the `gazebo_ros_api` plugin handled ROS initialization and setting up threads to "spin" (process network traffic and call callbacks), requiring users to run the api plugin before loading any gazebo plugins which use ROS. In ROS2, there will be a new plugin ```gazebo_ros_init``` which will simply initialize ROS with the system arguments passed to gazebo. If this plugin is not loaded, ROS will be initialized with no arguments when the first ```gazebo_ros::Node``` is constructed.
 
-* :hourglass_flowing_sand: The rest of the functionality provided by ```gazebo_ros_api``` on ROS 1 will be broken into smaller plugins on ROS 2. See [issue 779](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/779) for a more detailed discussion.
+* :heavy_check_mark: The rest of the functionality provided by ```gazebo_ros_api``` on ROS 1 will be broken into smaller plugins on ROS 2. See [issue 779](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/779) for a more detailed discussion.
 
-* :hourglass_flowing_sand: On ROS 1, launch files made use of a few [bash scripts](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_ros/scripts) to setup environment variables and load plugins before running Gazebo executables. On ROS 2, launch files are not XML-based anymore, but Python-based. This means we can embed the logic which was previously on these bash scripts into the launch files themselves.
+* :heavy_check_mark: On ROS 1, launch files made use of a few [bash scripts](https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_ros/scripts) to setup environment variables and load plugins before running Gazebo executables. On ROS 2, launch files are not XML-based anymore, but Python-based. This means we can embed the logic which was previously on these bash scripts into the launch files themselves.
 
 * :heavy_check_mark: [PR #804](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/804) It is possible that having one ROS Node per plugin will add too much overhead. Applications that don't mind sharing a node across plugins can use the `gazebo_ros::Node::Get()` function to get a node that is shared among plugins.
 
