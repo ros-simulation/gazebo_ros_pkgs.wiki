@@ -1,5 +1,10 @@
 # ROS 2 integration
 
+**This page contains historical reference for the migration from ROS 1 to ROS 2 and may not be up to date.**
+
+**For updated documentation, check [Gazebo Tutorials](http://gazebosim.org/tutorials?tut=ros2_overview&cat=connect_ros).**
+
+
 ## :clipboard: Overview
 
 This document contains the current design of the integration between Gazebo and ROS 2.
