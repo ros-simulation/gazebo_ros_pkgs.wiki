@@ -18,3 +18,4 @@ Distro | Versions
 -- | --
 Crystal | 3.2.x
 Dashing | 3.3.x
+Dashing | 3.4.x
