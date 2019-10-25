@@ -10,7 +10,7 @@
 
 ### Migration
 
-ROS 1 plugin | ROS 2 plugin | Migration guide | Demo
+ROS 1 | ROS 2 | Migration guide | Demo
 -- | -- | -- | --
 `gazebo_ros_bumper` | `gazebo_ros_bumper` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Bumper) |
 `gazebo_ros_camera` | `gazebo_ros_camera` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera) |
@@ -19,10 +19,34 @@ ROS 1 plugin | ROS 2 plugin | Migration guide | Demo
 `gazebo_ros_triggered_multicamera` | `gazebo_ros_camera` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera) |
 `gazebo_ros_depth_camera` | `gazebo_ros_camera` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera) |
 `gazebo_ros_openni_kinect` | `gazebo_ros_camera` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera) |
-`gazebo_ros_prosilica` |  | deprecated |
+`gazebo_ros_prosilica` | deprecated | |
 `gazebo_ros_diff_drive` | `gazebo_ros_diff_drive` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Diff-drive) |
+`gazebo_ros_skid_steer_drive` | `gazebo_ros_diff_drive` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Skid-Steer-drive) |
+`gazebo_ros_tricycle_drive` | `gazebo_ros_tricycle_drive` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Tricycle-drive) |
+`gazebo_ros_elevator` | `gazebo_ros_elevator` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Elevator) |
+`gazebo_ros_f3d` | `gazebo_ros_ft_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-F3D) |
+`gazebo_ros_ft_sensor` | `gazebo_ros_ft_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-FT-sensor) |
+`gazebo_ros_force` | `gazebo_ros_force` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Force) |
+`gazebo_ros_hand_of_god` | `gazebo_ros_hand_of_god` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Hand-of-God) |
+`gazebo_ros_harness` | `gazebo_ros_harness` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Harness) |
+`gazebo_ros_imu` | `gazebo_ros_imu_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-IMU-Sensors) |
+`gazebo_ros_imu_sensor` | `gazebo_ros_imu_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-IMU-Sensors) |
+`gazebo_ros_joint_pose_trajectory` | `gazebo_ros_joint_pose_trajectory` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Joint-Pose-Trajectory) |
+`gazebo_ros_p3d` | `gazebo_ros_p3d` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-P3D) |
+`gazebo_ros_planar_move` | `gazebo_ros_planar_move` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Planar-Move) |
+`gazebo_ros_projector` | `gazebo_ros_projector` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Projector) |
+`gazebo_ros_vacuum` | `gazebo_ros_vacuum` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Vacuum) |
+`gazebo_ros_video` | `gazebo_ros_video` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Video) |
+`gazebo_ros_laser` | `gazebo_ros_ray` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors) |
+`gazebo_ros_gpu_laser` | `gazebo_ros_ray` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors) |
+`gazebo_ros_block_laser` | `gazebo_ros_ray` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors) |
+`gazebo_ros_range` | `gazebo_ros_ray` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors) |
+`gazebo_ros_paths` | `gazebo_ros_paths.py` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Gazebo-ROS-Paths) |
 `gazebo_ros_api_plugin` | `gazebo_ros_init` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-ROS-Clocks-and-sim-time) |
 `gazebo_ros_api_plugin` | `gazebo_ros_factory` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Spawn-and-delete) |
 `gazebo_ros_api_plugin` | `gazebo_ros_state` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Entity-states) |
 `gazebo_ros_api_plugin` | `gazebo_ros_force_system` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Body-Wrench-and-Joint-Effort) |
 `gazebo_ros_api_plugin` | `gazebo_ros_properties` | migration TODO |
+`gazebo_ros_utils` | deprecated | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-gazebo_ros_utils) |
+run / launch | `gazebo.launch.py` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Gazebo-Launch-Scripts) |
+
