@@ -6,7 +6,7 @@
 
 ROS 1 | ROS 2 | Migration guide | ROS 2 Demo
 -- | -- | -- | --
-- | `gazebo_ros_ackermann_drive` | | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_ackermann_drive_demo.world)
+. | `gazebo_ros_ackermann_drive` | | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_ackermann_drive_demo.world)
 `gazebo_ros_bumper` | `gazebo_ros_bumper` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Bumper) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_bumper_demo.world)
 `gazebo_ros_camera` | `gazebo_ros_camera` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera) | worlds: [camera](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_camera_demo.world), [barrel distortion](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_camera_distortion_barrel_demo.world), [pincushion distortion](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_camera_distortion_pincushion_demo.world)
 `gazebo_ros_triggered_camera` | `gazebo_ros_camera` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Camera) | [triggered](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_camera_triggered_demo.world)
@@ -22,7 +22,7 @@ ROS 1 | ROS 2 | Migration guide | ROS 2 Demo
 `gazebo_ros_f3d` | `gazebo_ros_ft_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-F3D) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_ft_sensor_demo.world)
 `gazebo_ros_ft_sensor` | `gazebo_ros_ft_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-FT-sensor) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_ft_sensor_demo.world)
 `gazebo_ros_force` | `gazebo_ros_force` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Force) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_force_demo.world)
-- | `gazebo_ros_gps_sensor` | | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_gps_sensor_demo.world)
+. | `gazebo_ros_gps_sensor` | | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_gps_sensor_demo.world)
 `gazebo_ros_hand_of_god` | `gazebo_ros_hand_of_god` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Hand-of-God) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_hand_of_god_demo.world)
 `gazebo_ros_harness` | `gazebo_ros_harness` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Harness) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_harness_demo.world)
 `gazebo_ros_imu` | `gazebo_ros_imu_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-IMU-Sensors) |
