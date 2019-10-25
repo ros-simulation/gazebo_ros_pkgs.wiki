@@ -36,7 +36,7 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
         ...
       </link>
 
-      <plugin name="gazebo_ros_force" filename="libgazebo_ros_force.so">
+      <plugin name="gazebo_ros_p3d" filename="libgazebo_ros_p3d.so">
 
         <robotNamespace>demo</robotNamespace>
         <topicName>p3d_demo</topicName>
@@ -65,7 +65,7 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
         ...
       </link>
 
-      <plugin name="gazebo_ros_force" filename="libgazebo_ros_force.so">
+      <plugin name="gazebo_ros_p3d" filename="libgazebo_ros_p3d.so">
 
         <ros>
           <!-- Add namespace and remap the default topic -->
