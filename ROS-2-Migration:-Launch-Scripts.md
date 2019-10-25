@@ -13,6 +13,8 @@ rosrun gazebo_ros gazebo
 ros2 launch gazebo_ros gazebo.launch.py
 ```
 
+---
+
 #### ROS1
 ```
 rosrun gazebo_ros gzserver
@@ -23,6 +25,9 @@ rosrun gazebo_ros gzserver
 ros2 launch gazebo_ros gzserver.launch.py
 ```
 
+---
+
+
 #### ROS1
 ```
 rosrun gazebo_ros gzclient
@@ -32,6 +37,9 @@ rosrun gazebo_ros gzclient
 ```
 ros2 launch gazebo_ros gzclient.launch.py
 ```
+
+---
+
 
 #### ROS1
 ```
@@ -50,6 +58,10 @@ or
 ```
 ros2 launch gazebo_ros gazebo.launch.py gdb:=true 
 ```
+
+---
+
+
 #### ROS1
 ```
 rosrun gazebo_ros perf
