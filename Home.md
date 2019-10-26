@@ -1,5 +1,3 @@
-# Resources
-
 * [Release versions according to distro](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/Version-per-distro)
 * [Tutorials](http://gazebosim.org/tutorials?cat=connect_ros)
 * [ROS 2 Contribution guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-contribution-guide)
@@ -28,7 +26,7 @@ ROS 1 | ROS 2 | Migration guide | ROS 2 Demo
 `gazebo_ros_imu` | `gazebo_ros_imu_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-IMU-Sensors) |
 `gazebo_ros_imu_sensor` | `gazebo_ros_imu_sensor` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-IMU-Sensors) |
 `gazebo_ros_joint_pose_trajectory` | `gazebo_ros_joint_pose_trajectory` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Joint-Pose-Trajectory) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_joint_pose_trajectory_demo.world)
-`gazebo_ros_joint_state_publisher` | `gazebo_ros_joint_state_publisher` | TODO | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_joint_state_publisher_demo.world)
+`gazebo_ros_joint_state_publisher` | `gazebo_ros_joint_state_publisher` |  | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_joint_state_publisher_demo.world)
 `gazebo_ros_p3d` | `gazebo_ros_p3d` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-P3D) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_p3d_demo.world)
 `gazebo_ros_planar_move` | `gazebo_ros_planar_move` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Planar-Move) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_planar_move_demo.world)
 `gazebo_ros_projector` | `gazebo_ros_projector` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Projector) | [world](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_plugins/worlds/gazebo_ros_projector_demo.world)
@@ -44,7 +42,7 @@ ROS 1 | ROS 2 | Migration guide | ROS 2 Demo
 `gazebo_ros_api_plugin` | `gazebo_ros_factory` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Spawn-and-delete) |
 `gazebo_ros_api_plugin` | `gazebo_ros_state` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Entity-states) |
 `gazebo_ros_api_plugin` | `gazebo_ros_force_system` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Body-Wrench-and-Joint-Effort) |
-`gazebo_ros_api_plugin` | `gazebo_ros_properties` | TODO |
+`gazebo_ros_api_plugin` | `gazebo_ros_properties` |  |
 `gazebo_ros_utils` | deprecated | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-gazebo_ros_utils) |
 run / launch | `gazebo.launch.py` | [migration](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Launch-Scripts) |
 
