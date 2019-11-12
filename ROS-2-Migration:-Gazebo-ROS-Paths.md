@@ -3,6 +3,75 @@
 This pages describes the changes in `gazebo_ros_paths` plugin in `gazebo_ros` for ROS 2. 
 
 ## Summary
+
 * The functionality is offered by `gazebo_ros_paths.py` in `gazebo_ros`.
 * It is no longer a plugin but a python script which is used by `gzserver.launch.py` and `gzclient.launch.py` while launch `gzserver` and `gzclient` respectively. 
 * The plugin no longer sources gazebo's `setup.sh`.
+
+## Usage
+
+If your package is exporting resources like models and plugins that need to be found by
+Gazebo, you need to install them and export the install paths. Gazebo will look
+on those paths to resolve URI schemas like `model://` and `package://`.
+
+1. Install resources like models, plugins, worlds and other media files.
+You can do the following on your `CMakeLists.txt` for example:
+
+    ```
+    install(DIRECTORY
+      models
+      DESTINATION share/${PROJECT_NAME}/
+    )
+    install(DIRECTORY
+      worlds
+      DESTINATION share/${PROJECT_NAME}/
+    )
+    install(DIRECTORY
+      media
+      DESTINATION share/${PROJECT_NAME}/
+    )
+    install(TARGETS
+      myPlugin
+      DESTINATION lib
+    )
+    ```
+
+1. Inside your `package.xml`, export the install paths above:
+
+    ```
+    <export>
+      <gazebo_ros gazebo_plugin_path="lib"/>
+      <gazebo_ros gazebo_model_path="${prefix}/models"/>
+      <gazebo_ros gazebo_media_path="${prefix}/worlds:${prefix}/media"/>
+    </export>
+    ```
+    
+    The variables correspond to the following environment variables:
+    * `gazebo_plugin_path`: `GAZEBO_PLUGIN_PATH`
+    * `gazebo_model_path`: `GAZEBO_MODEL_PATH`
+    * `gazebo_media_path`: `GAZEBO_RESOURCE_PATH`
+
+    This will not set the environment variables directly, but will make the values available to `gazebo_ros`.
+
+1. Include `gazebo.launch.py` in your launch file, and that will set the environment variables correctly. For example:
+
+    ```
+    from ament_index_python.packages import get_package_share_directory
+    from launch import LaunchDescription
+    from launch.actions import IncludeLaunchDescription
+    from launch.launch_description_sources import PythonLaunchDescriptionSource
+
+    def generate_launch_description():
+
+        pkg_gazebo_ros = get_package_share_directory('gazebo_ros')
+
+        return LaunchDescription([
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(
+                    os.path.join(pkg_gazebo_ros, 'launch', 'gazebo.launch.py'),
+                )
+            )
+        ])
+    ```
+
+    You can also use the `GazeboRosPaths` script directly, as done [here](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_ros/launch/gzserver.launch.py#L29-L40).
