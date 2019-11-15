@@ -90,7 +90,7 @@ You can do the following on your `CMakeLists.txt` for example:
 
 1. Install resources the same way as above.
 
-1. Create an `env-hook` directory with files to be sourced. For example, `project_name.sh.in`:
+1. Create an `env-hooks` directory with files to be sourced. For example, `project_name.sh.in`:
 
     ```
     ament_prepend_unique_value GAZEBO_MODEL_PATH "$AMENT_CURRENT_PREFIX/share/@PROJECT_NAME@/models"
