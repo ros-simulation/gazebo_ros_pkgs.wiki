@@ -1,18 +1,24 @@
 # Overview
 
-This pages describes the changes in `gazebo_ros_paths` plugin in `gazebo_ros` for ROS 2. 
+If your package is exporting resources like models and plugins that need to be found by
+Gazebo, you need to install them and export the install paths. Gazebo will look
+on those paths to resolve URI schemas like `model://` and `package://`.
 
-## Summary
+On ROS 1, there were 2 ways to export your packages paths so that they're picked up by `gazebo_ros`:
+
+1. Using `<export><gazebo_ros....></export>`
+1. Loading the `gazebo_ros_paths` plugin
+
+This pages describes how to migrate both of these for ROS 2.
+
+## gazebo_ros_paths plugin
 
 * The functionality is offered by `gazebo_ros_paths.py` in `gazebo_ros`.
 * It is no longer a plugin but a python script which is used by `gzserver.launch.py` and `gzclient.launch.py` while launch `gzserver` and `gzclient` respectively. 
 * The plugin no longer sources gazebo's `setup.sh`.
+* This is convenient when using `gazebo_ros`'s launch files, but the environment variables won't be set when you source your `setup` file.
 
-## Usage
-
-If your package is exporting resources like models and plugins that need to be found by
-Gazebo, you need to install them and export the install paths. Gazebo will look
-on those paths to resolve URI schemas like `model://` and `package://`.
+### Usage
 
 1. Install resources like models, plugins, worlds and other media files.
 You can do the following on your `CMakeLists.txt` for example:
@@ -75,3 +81,35 @@ You can do the following on your `CMakeLists.txt` for example:
     ```
 
     You can also use the `GazeboRosPaths` script directly, as done [here](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/dashing/gazebo_ros/launch/gzserver.launch.py#L29-L40).
+
+## env hooks
+
+* Env hooks directly set variables needed by Gazebo when your package's setup file is sourced.
+
+### Usage
+
+1. Install resources the same way as above.
+
+1. Create an `env-hook` directory with files to be sourced. For example, `project_name.sh.in`:
+
+    ```
+    ament_prepend_unique_value GAZEBO_MODEL_PATH "$AMENT_CURRENT_PREFIX/share/@PROJECT_NAME@/models"
+    ament_prepend_unique_value GAZEBO_RESOURCE_PATH "$AMENT_CURRENT_PREFIX/share/@PROJECT_NAME@/worlds:$AMENT_CURRENT_PREFIX/share/@PROJECT_NAME@/media"
+    ament_prepend_unique_value GAZEBO_PLUGIN_PATH "$AMENT_CURRENT_PREFIX/lib"
+    ```
+    Since ROS 2 Eloquent, you can also use `.dsv` files. A `project_name.dsv.in` template would look like this:
+
+    ```
+    prepend-non-duplicate;GAZEBO_MODEL_PATH;share/@PROJECT_NAME@/models
+    prepend-non-duplicate;GAZEBO_RESOURCE_PATH;share/@PROJECT_NAME@/worlds
+    prepend-non-duplicate;GAZEBO_RESOURCE_PATH;share/@PROJECT_NAME@/media
+    prepend-non-duplicate;GAZEBO_PLUGIN_PATH;share/@PROJECT_NAME@/plugins
+    ```
+1. In your `CMakeLists.txt` file, generate the templates with:
+
+    ```
+    ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.sh.in")
+    ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.dsv.in")
+    ```
+
+Now when your source `setup.sh`, the variables will be properly set,
