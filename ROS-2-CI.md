@@ -7,6 +7,11 @@ For example, for Dashing:
 * ROS farm: http://build.ros2.org/job/Dpr__gazebo_ros_pkgs__ubuntu_bionic_amd64/
 * OSRF farm: https://build.osrfoundation.org/job/ros2_gazebo_pkgs-ci-pr_any_dashing-bionic-amd64/
 
+To retrigger these builds, make the following comments on the pull request:
+
+* ROS farm: `@ros-pull-request-builder retest this please`
+* OSRF farm: `@osrf-jenkins run tests please`
+
 ## Next-turtle
 
 For the `ros2` branch, there's no automated CI setup yet. It can be run manually by someone who has the correct permissions:
