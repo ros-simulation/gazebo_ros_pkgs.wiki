@@ -1,6 +1,7 @@
 * [Release versions according to distro](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/Version-per-distro)
 * [Tutorials](http://gazebosim.org/tutorials?cat=connect_ros)
 * [ROS 2 Contribution guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-contribution-guide)
+* [ROS 2 CI](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-CI)
 
 ROS 1 | ROS 2 | Migration guide | ROS 2 Demo
 -- | -- | -- | --
