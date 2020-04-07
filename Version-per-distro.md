@@ -2,20 +2,22 @@
 
 ROS 1 distros use major version 2. The minor is _usually_ bumped for each new distro.
 
-Distro | Versions
--- | --
-Indigo | 2.4.x
-Jade | 2.6.x
-Kinetic | 2.5.x
-Lunar | 2.7.x
-Melodic | 2.8.x
+Distro | Versions | Branch
+-- | -- | --
+Indigo | 2.4.x | `indigo-devel`
+Jade | 2.6.x | `jade-devel`
+Kinetic | 2.5.x | `kinetic-devel`
+Lunar | 2.7.x | `lunar-devel`
+Melodic | 2.8.x | `melodic-devel`
+Noetic | coming up | `noetic-devel`
 
 ## ROS 2
 
 ROS 2 distros use major version 3. The minor is _usually_ bumped for each new distro.
 
-Distro | Versions
--- | --
-Crystal | 3.2.x
-Dashing | 3.3.x
-Eloquent | 3.4.x
+Distro | Versions | Branch
+-- | -- | --
+Crystal | 3.2.x | `crystal`
+Dashing | 3.3.x | `dashing`
+Eloquent | 3.4.x | `eloquent`
+Foxy | coming up | `ros2` (for now)
