@@ -1,5 +1,5 @@
 # Overview
-The functionalities of `gazebo_ros` scripts in ROS1 (`gazebo`, `gzclient`, `gzserver`, `debug`, `gdbrun`, `perf`, `libcommon.sh`) are been offered by launch scripts `gazebo.launch.py`, `gzserver.launch.py` and `gzclient.launch.py` in ROS2.
+The functionalities of `gazebo_ros` scripts in ROS1 (`gazebo`, `gzclient`, `gzserver`, `debug`, `gdbrun`, `perf`, `libcommon.sh`) are being offered by launch scripts `gazebo.launch.py`, `gzserver.launch.py` and `gzclient.launch.py` in ROS2.
 
 ### Example Migration
 
@@ -82,6 +82,10 @@ ros2 launch gazebo_ros gazebo.launch.py world:=actor.world verbose:=true
 By default, the system plugins are loaded in gzserver. To load without them
 ```
 ros2 launch gazebo_ros gazebo.launch.py init:=false factory:=false
+```
+By default, both `gzserver` and `gzclient` have to be terminated for the launch script to exit. `server_required` and `gui_required` tell the launch script to shut down automatically if either one of `gzserver` or `gzclient` has terminated, respectively:
+```
+ros2 launch gazebo_ros gazebo.launch.py gui_required:=true server_required:=true
 ```
 `extra_gazebo_args` is a special argument which allows any gazebo argument to be passed as it is passed to the usual `gazebo` command
 
