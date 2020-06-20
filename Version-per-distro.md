@@ -9,7 +9,7 @@ Jade | 2.6.x | `jade-devel`
 Kinetic | 2.5.x | `kinetic-devel`
 Lunar | 2.7.x | `lunar-devel`
 Melodic | 2.8.x | `melodic-devel`
-Noetic | coming up | `noetic-devel`
+Noetic | 2.9.x | `noetic-devel`
 
 ## ROS 2
 
@@ -20,4 +20,4 @@ Distro | Versions | Branch
 Crystal | 3.2.x | `crystal`
 Dashing | 3.3.x | `dashing`
 Eloquent | 3.4.x | `eloquent`
-Foxy | coming up | `ros2` (for now)
+Foxy | 3.5.x | `ros2` (for now)
