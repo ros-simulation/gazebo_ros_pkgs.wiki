@@ -13,6 +13,7 @@ Name | Message / Service | Definition | Description
 `unpause_physics` | Service | `std_srvs::srv::Empty` | Unpauses simulation.
 `reset_simulation` | Service | `std_srvs::srv::Empty` | Reset time and model states.
 `reset_world` | Service | `std_srvs::srv::Empty` | Reset model states.
+`/gazebo/performance_metrics` | Message | `gazebo_msgs::msg::PerformanceMetrics` | RTF and sensors' performance metrics
 
 ## Sim time
 As in ROS 1, nodes in ROS 2 can be configured to use _ROS time_, which is fed by an external source publishing to the `/clock` topic, such as a simulator or data playback.
