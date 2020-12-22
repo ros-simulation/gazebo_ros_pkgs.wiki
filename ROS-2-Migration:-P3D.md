@@ -16,8 +16,8 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
 | `bodyName` | `body_name` |
 | `topicName` | `<ros><argument>odom:=custom_odom</argument></ros>` |
 | `frameName` | `frame_name` |
-| `xyzOffset` | `xyz_offset` |
-| `rpyOffset` | `rpy_offset` |
+| `xyzOffset` | `xyz_offsets` |
+| `rpyOffset` | `rpy_offsets` |
 | `gaussianNoise` | `gaussian_noise` |
 | `updateRate` | `update_rate` |
 
