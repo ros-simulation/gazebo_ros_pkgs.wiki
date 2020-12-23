@@ -16,8 +16,8 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
 | `bodyName` | `body_name` |
 | `topicName` | `<ros><argument>odom:=custom_odom</argument></ros>` |
 | `frameName` | `frame_name` |
-| `xyzOffset` | `xyz_offsets` |
-| `rpyOffset` | `rpy_offsets` |
+| `xyzOffset` | `xyz_offset` (prior to Galactic, use `xyz_offsets`) |
+| `rpyOffset` | `rpy_offset` (prior to Galactic, use `rpy_offsets`) |
 | `gaussianNoise` | `gaussian_noise` |
 | `updateRate` | `update_rate` |
 
@@ -43,8 +43,8 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
         <bodyName>box_link</bodyName>
         <frameName>sphere_link</frameName>
         <updateRate>1</updateRate>
-        <xyzOffsets>10 10 10</xyzOffsets>
-        <rpyOffsets>0.1 0.1 0.1</rpyOffsets>
+        <xyzOffset>10 10 10</xyzOffset>
+        <rpyOffset>0.1 0.1 0.1</rpyOffset>
         <gaussianNoise>0.01</gaussianNoise>
 
       </plugin>
@@ -77,8 +77,8 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
         <body_name>box_link</body_name>
         <frame_name>sphere_link</frame_name>
         <update_rate>1</update_rate>
-        <xyz_offsets>10 10 10</xyz_offsets>
-        <rpy_offsets>0.1 0.1 0.1</rpy_offsets>
+        <xyz_offset>10 10 10</xyz_offset>
+        <rpy_offset>0.1 0.1 0.1</rpy_offset>
         <gaussian_noise>0.01</gaussian_noise>
 
       </plugin>
