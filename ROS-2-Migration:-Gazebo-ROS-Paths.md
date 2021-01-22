@@ -112,4 +112,83 @@ You can do the following on your `CMakeLists.txt` for example:
     ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.dsv.in")
     ```
 
-Now when your source `setup.sh`, the variables will be properly set,
+Now when your source `setup.sh`, the variables will be properly set.
+
+### Example
+
+A quick example to explain the easiest way to use env-hooks.
+
+Imagine this is your package, you will need the following structure:
+
+    robot_description_package/
+    -env-hooks/
+    --robot_description_package.dsv.in
+    -models
+    --my_robot_model/
+    ---meshes/
+    ----my_mesh.stl
+    ---my_robot.urdf
+    ---model.config
+    CMakeLists.txt
+    package.xml
+
+Your `robot_description_package.dsv.in` file will look like this:
+
+    prepend-non-duplicate;GAZEBO_MODEL_PATH;share/robot_description_package/models
+
+In `myrobot.urdf` you will use the following line to address your mesh (Note that you start your path file directly after the path as dictated in your dsv file):
+
+    <visual>
+      <geometry>
+        <mesh filename="model://my_robot_model/meshes/my_mesh.stl"/>
+      </geometry>
+    </visual>
+
+In 'model.config' you define some basic stuff about your robot, a simple file would look something like this (of course you don't _need_ to add an author):
+
+    <?xml version="1.0"?>
+
+    <model>
+      <name>myRobot</name>
+      <version>2.0</version>
+      <sdf version="1.6">my_robot.urdf</sdf>
+
+      <author>
+        <name>yourname</name>
+        <email>yourname@TODO.TODO</email>
+      </author>
+
+      <description>
+        your description
+      </description>
+    </model>
+
+In your `CMakeLists.txt` you will need to add the following lines:
+
+    install(
+      DIRECTORY models
+      DESTINATION share/${PROJECT_NAME}
+    )
+
+    ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/robot_description_package.dsv.in")
+
+And then you should be ready to go! If you want more models, it will look something like this:
+
+    robot_description_package/
+    -env-hooks/
+    --robot_description_package.dsv.in
+    -models
+    --my_robot_model/
+    ---meshes/
+    ----my_mesh.stl
+    ---my_robot.urdf
+    ---model.config
+    --my_second_model/
+    ---meshes/
+    ----my_second_mesh.stl
+    ---my_second_robot.urdf
+    ---model.config
+    CMakeLists.txt
+    package.xml
+
+And all you will need to do is write the `model.config` for your second robot, and that's it.
