@@ -20,4 +20,5 @@ Distro | Versions | Branch
 Crystal | 3.2.x | `crystal`
 Dashing | 3.3.x | `dashing`
 Eloquent | 3.4.x | `eloquent`
-Foxy | 3.5.x | `ros2` (for now)
+Foxy | 3.5.x | `foxy`
+Galactic (current Rolling) | 3.6.x | `ros2` (for now)
