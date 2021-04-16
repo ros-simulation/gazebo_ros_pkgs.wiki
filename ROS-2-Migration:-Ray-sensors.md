@@ -88,15 +88,16 @@ The following migration notes apply to all previous ray plugins:
         <max>30.0</max>
         <resolution>0.01</resolution>
       </range>
+      <!-- Using gazebo's noise instead of plugin's -->
+      <noise>
+        <type>gaussian</type>
+        <mean>0.0</mean>
+        <stddev>0.01</stddev>
+      </noise>
     </ray>
     <!-- Using gazebo's update rate instead of plugin's -->
     <update_rate>30</update_rate>
-    <!-- Using gazebo's noise instead of plugin's -->
-    <noise>
-      <type>gaussian</type>
-      <mean>0.0</mean>
-      <stddev>0.01</stddev>
-    </noise>
+
     <plugin name="gazebo_ros_head_hokuyo_controller" filename="libgazebo_ros_ray_sensor.so">
       <!-- Change namespace and output topic so published topic is /rrbot/laser/scan -->
       <ros>
