@@ -101,6 +101,9 @@ In ROS1, `gazebo_ros` provided a node `spawn_model` to spawn a model in Gazebo. 
 * `urdf` or `sdf` arguments are no longer required.
 * Functionalities of `set_model_configuration` and `DeleteEntity` on shutdown are not supported currently.
 * `unpause` requires the `gazebo_ros_init` plugin to be loaded.
+* `param`is not supported. Please use `robot_state_publisher` as the "source of truth" for the description, it will publish a `robot_description` topic with the robot description. Use `-topic` in launch arguments to get the robot_description. See [this xacro example](https://github.com/ros-simulation/gazebo_ros2_control/blob/master/gazebo_ros2_control_demos/launch/cart_example_effort.launch.py#L43-L58)
+
+https://github.com/ros-simulation/gazebo_ros2_control/blob/master/gazebo_ros2_control_demos/launch/cart_example_effort.launch.py#L45-L52
 
 ## Arguments
 | ROS 1 | ROS 2 |
@@ -110,6 +113,7 @@ In ROS1, `gazebo_ros` provided a node `spawn_model` to spawn a model in Gazebo. 
 | `model` | `entity` | 
 | `joints`| not supported currently |
 | `bond`| not supported currently |
+| `param`| not supported currently |
 | `wait` | won't work until `model_states` is ported |
 
 All other arguments remain the same. Only the default value of `gazebo_namespace` has been changed from `gazebo` to empty.
