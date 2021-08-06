@@ -18,7 +18,7 @@ Name | Message / Service | Definition | Description
 As in ROS 1, nodes in ROS 2 can be configured to use _ROS time_, which is fed by an external source publishing to the `/clock` topic, such as a simulator or data playback.
 See [this article](http://design.ros2.org/articles/clock_and_time.html) for more details.
 
-To enable use of the simulation time for a ROS 2 node's clock, the node should have the `use_sim_time` parameter set on it.
+To enable use of the simulation time for a ROS 2 node's clock, the node should have the `use_sim_time` parameter set on it. However, `gazebo_ros_plugins` will continue to publish simulation time for sensor messages and transforms, since timestamp mismatches in sensor messages can lead to issues with SLAM algorithms. Please refer to this [issue](https://github.com/ros-simulation/gazebo_ros_pkgs/issues/1234) and the relevant [pull request](https://github.com/ros-simulation/gazebo_ros_pkgs/pull/1298) for further details.
 
 ## The clock publisher
 The `gazebo_ros_init` plugin publishes the current time of the Gazebo simulation to the `/clock` topic.
