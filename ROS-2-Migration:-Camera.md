@@ -88,7 +88,7 @@ No additional changes.
       <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
         <alwaysOn>true</alwaysOn>
         <updateRate>0.0</updateRate>
-        <robotNamespace>custom_ns</robot_namespace>
+        <robotNamespace>custom_ns</robotNamespace>
         <cameraName>custom_camera</cameraName>
         <imageTopicName>custom_image</imageTopicName>
         <cameraInfoTopicName>custom_info</cameraInfoTopicName>
@@ -187,7 +187,7 @@ No additional changes.
       <plugin name="plugin_name" filename="libgazebo_ros_triggered_camera.so">
         <alwaysOn>true</alwaysOn>
         <updateRate>0.0</updateRate>
-        <robotNamespace>custom_ns</robot_namespace>
+        <robotNamespace>custom_ns</robotNamespace>
         <triggerTopicName>custom_trigger</triggerTopicName>
         <cameraName>custom_camera</cameraName>
         <imageTopicName>custom_image</imageTopicName>
