@@ -54,7 +54,7 @@ gazebo:
 
 And starting Gazebo as follows:
 
-`gazebo -s libgazebo_ros_init.so --ros-args -param-file params.yaml`
+`gazebo -s libgazebo_ros_init.so --ros-args --params-file params.yaml`
 
 
 Alternatively a one-liner can be used:
