@@ -42,7 +42,7 @@ Subscribers can opt to receive the previously-published time message(s) when the
 
 On ROS 1, the clock publish rate was controller by the `pub_clock_frequency` parameter on `gazebo_ros_api_plugin`.
 
-On ROS 2, by default, the `/clock` topic is published at 10 Hz. The `publish_rate` parameter can be used to configure that.
+On ROS 2, by default, the `/clock` topic is published at 10 Hz. The `publish_rate` ROS parameter can be used to adjust that
 
 For example, given the following parameter file (`params.yaml`):
 
@@ -54,11 +54,29 @@ gazebo:
 
 And starting Gazebo as follows:
 
-`gazebo -s libgazebo_ros_init.so __params:=/tmp/params.yaml`
+`gazebo -s libgazebo_ros_init.so --ros-args -param-file params.yaml`
+
+
+Alternatively a one-liner can be used:
+
+
+`gazebo -s libgazebo_ros_init.so --ros-args -p -publish_rate:=100.0`
+
+
+Another option is provided for integration with [ros2/launch](https://github.com/ros2/launch), i.e
+
+`ros2 launch gazebo_ros gzserver.launch.py extra_gazebo_args:="--ros-args --params-file params.yaml"`
+
+A `params_file` shorthand is also provided:
+
+`ros2 launch gazebo_ros gazebo.launch.py params_file:=params.yml` 
 
 It can be checked that the rate is now 1 Hz:
 
 `ros2 topic hz /clock`
+
+
+
 
 ## Time commands
 
