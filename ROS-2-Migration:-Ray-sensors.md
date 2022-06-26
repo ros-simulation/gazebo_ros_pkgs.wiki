@@ -17,7 +17,7 @@ The following migration notes apply to all previous ray plugins:
 
 * **Namespaces**: ```<robotNamespace>``` has been replaced with ```<namespace>my_namespace</namespace>``` within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros). By default, the plugins will be in the root namespace.
 
-* **Topic name**: ```<topicName>``` has been replaced with remapping rules. Use ```<argument>~/out:=my_topic</argument>```  within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros).
+* **Topic name**: ```<topicName>``` has been replaced with remapping rules. Use ```<remapping>~/out:=my_topic</remapping>```  within the plugin's ```<ros>``` tag as per [this guide](https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-integration#open_file_folder-gazebo_ros).
 
 * **TF Frame ID**: The use of tf prefixes has been [deprecated entirely](http://wiki.ros.org/tf2/Migration#Removal_of_support_for_tf_prefix). The TF frame will by default be the name of the link the sensor is attached to, but may be overridden by setting the ```<frame_name>``` tag.
 
@@ -102,7 +102,7 @@ The following migration notes apply to all previous ray plugins:
       <!-- Change namespace and output topic so published topic is /rrbot/laser/scan -->
       <ros>
         <namespace>/rrbot/laser</namespace>
-        <argument>~/out:=scan</argument>
+        <remapping>~/out:=scan</remapping>
       </ros>
       <!-- Set output to sensor_msgs/LaserScan to get same output type as gazebo_ros_laser -->
       <output_type>sensor_msgs/LaserScan</output_type>
@@ -201,7 +201,7 @@ Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just chan
       <!-- Change namespace and output topic so published topic is /rrbot/laser/pointcloud -->
       <ros>
         <namespace>/rrbot/laser</namespace>
-        <argument>~/out:=pointcloud</argument>
+        <remapping>~/out:=pointcloud</remapping>
       </ros>
       <!-- Set output to sensor_msgs/PointCloud to get same output type as gazebo_ros_block_laser -->
       <output_type>sensor_msgs/PointCloud</output_type>
@@ -218,9 +218,9 @@ Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just chan
 
 ### Additional Changes
 
-* Users no longer set the ```<fov>``` tag to define the output range message's field of view. The field of view is instead set to the sensor's true field of view. 
+* Users no longer set the ```<fov>``` tag to define the output range message's field of view. The field of view is instead set to the sensor's true field of view.
 
-  * This is calculated as ```max(hDiff, vDiff)```, where `hDiff` and `vDiff` are the field of view of the horizontal and vertical rays. 
+  * This is calculated as ```max(hDiff, vDiff)```, where `hDiff` and `vDiff` are the field of view of the horizontal and vertical rays.
     > Note that users should have the same angle range in the horizontal and vertical rays to follow the convention in the `sensor_msgs/Range` message.
 
 * You must add ```<output_type>sensor_msgs/Range</output_type>``` for the plugin to publish a `Range` rather than the default `sensor_msgs/PointCloud2`.
@@ -300,7 +300,7 @@ Migration steps are the same as [gazebo_ros_laser](#gazebo_ros_laser), just chan
       <!-- Change namespace and output topic so published topic is /rrbot/laser/scan -->
       <ros>
         <namespace>/rrbot</namespace>
-        <argument>~/out:=range</argument>
+        <remapping>~/out:=range</remapping>
       </ros>
       <!-- Set output to sensor_msgs/Range to get same output type as gazebo_ros_range -->
       <output_type>sensor_msgs/Range</output_type>
