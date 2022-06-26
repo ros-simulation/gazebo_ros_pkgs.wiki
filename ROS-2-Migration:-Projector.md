@@ -3,7 +3,7 @@ This pages describes the changes in the projector plugin in `gazebo_plugins` for
 
 ### Summary
 
-* Currently, the only functionality of the plugin is to switch on/off a projector 
+* Currently, the only functionality of the plugin is to switch on/off a projector
 * The message type to toggle the projector has been changed to `std_msgs/Bool` from `std_msgs/Int32`. If true, the projector would be on and vice versa
 * `projector` tag has been divided into `projector_link` and `projector_name`.
 
@@ -12,7 +12,7 @@ This pages describes the changes in the projector plugin in `gazebo_plugins` for
 | ROS 1 | ROS 2 |
 | ----- | ----- |
 | `projector` | `projector_link` and `projector_name` |
-| `projectorTopicName` | `<ros><argument>switch:=custom_switch</argument></ros>` |
+| `projectorTopicName` | `<ros><remapping>switch:=custom_switch</remapping></ros>` |
 | `robotNamespace` | :x: |
 | `textureTopicName` | :x: |
 
@@ -55,7 +55,7 @@ This pages describes the changes in the projector plugin in `gazebo_plugins` for
       <ros>
         <!-- Remap for switch topic to be subscribed -->
         <namespace>/demo</namespace>
-        <argument>switch:=switch_demo</argument>
+        <remapping>switch:=switch_demo</remapping>
       </ros>
       <projector_link>projector_link</projector_link>
       <projector_name>texture_projector</projector_name>
