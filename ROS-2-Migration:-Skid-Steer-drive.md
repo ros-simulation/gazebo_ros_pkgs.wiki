@@ -25,8 +25,8 @@ From ROS 2, `gazebo_ros_diff_drive` can be made to behave like skid steer drive 
 | `covariance_x` | `covariance_x` |
 | `covariance_y` | `covariance_y` |
 | `covariance_yaw` | `covariance_yaw` |
-| `commandTopic` | `<ros><argument>cmd_vel:=custom_cmd_vel</argument></ros>` |
-| `odometryTopic` | `<ros><argument>odom:=custom_odom</argument></ros>` |
+| `commandTopic` | `<ros><remapping>cmd_vel:=custom_cmd_vel</remapping></ros>` |
+| `odometryTopic` | `<ros><remapping>odom:=custom_odom</remapping></ros>` |
 | `robotBaseFrame` | `robot_base_frame` |
 | `wheelSeparation` | `wheel_separation` |
 | `wheelDiameter` | `wheel_diameter` |
@@ -108,8 +108,8 @@ From ROS 2, `gazebo_ros_diff_drive` can be made to behave like skid steer drive 
           <namespace>/demo</namespace>
 
           <!-- Remap default topics -->
-          <argument>cmd_vel:=cmd_demo</argument>
-          <argument>odom:=odom_demo</argument>
+          <remapping>cmd_vel:=cmd_demo</remapping>
+          <remapping>odom:=odom_demo</remapping>
         </ros>
 
         <!-- Update rate -->
@@ -117,7 +117,7 @@ From ROS 2, `gazebo_ros_diff_drive` can be made to behave like skid steer drive 
 
         <!-- Number of wheel pairs -->
         <num_wheel_pairs>2</num_wheel_pairs>
-        
+
         <!-- wheels0 -->
         <left_joint>left_wheel_joint0</left_joint>
         <right_joint>right_wheel_joint0</right_joint>
