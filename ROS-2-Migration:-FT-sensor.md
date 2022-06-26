@@ -14,7 +14,7 @@ F3D and FTSensor plugins from ROS1 have been merged into `gazebo_ros_ft_sensor` 
 | ----- | ----- |
 | `robotNamespace` | `<ros><namespace>` |
 | `jointName` | `joint_name` |
-| `topicName` | `<ros><argument>wrench:=custom_wrench</argument></ros>` |
+| `topicName` | `<ros><remapping>wrench:=custom_wrench</remapping></ros>` |
 | `gaussianNoise` | `gaussian_noise` |
 | `updateRate` | `update_rate` |
 
@@ -33,7 +33,7 @@ F3D and FTSensor plugins from ROS1 have been merged into `gazebo_ros_ft_sensor` 
       <link name='sphere_link'>
         ...
       </link>
-      
+
       <joint name="test_joint" type="revolute">
         ...
       </joint>
@@ -63,7 +63,7 @@ F3D and FTSensor plugins from ROS1 have been merged into `gazebo_ros_ft_sensor` 
       <link name='sphere_link'>
         ...
       </link>
-      
+
       <joint name="test_joint" type="revolute">
         ...
       </joint>
@@ -73,7 +73,7 @@ F3D and FTSensor plugins from ROS1 have been merged into `gazebo_ros_ft_sensor` 
         <ros>
           <!-- Add namespace and remap the default topic -->
           <namespace>/demo</namespace>
-          <argument>wrench:=ft_sensor_demo</argument>
+          <remapping>wrench:=ft_sensor_demo</remapping>
         </ros>
 
         <!-- Replace camelCase elements with camel_case ones -->
