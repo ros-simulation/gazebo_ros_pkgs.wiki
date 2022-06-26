@@ -6,14 +6,14 @@ This pages describes the changes in the vacuum gripper plugin in `gazebo_plugins
 * All SDF parameters are now `snake_cased`
 * Use remapping argument to change default topic and service name(`grasping` and `switch`)
 * `<max_distance>` allows adjusting the range of the applied vacuum force
-* A list of entities can be specified which are required to be unaffected by the vacuum force using `<fixed>`. Multiple entities can be specified using `<fixed>` multiple times. 
+* A list of entities can be specified which are required to be unaffected by the vacuum force using `<fixed>`. Multiple entities can be specified using `<fixed>` multiple times.
 
 ### SDF parameters
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
 | `bodyName` | `link_name` |
-| `topicName` | `<ros><argument>grasping:=custom_grasping</argument></ros>` |
+| `topicName` | `<ros><remapping>grasping:=custom_grasping</remapping></ros>` |
 | `robotNamespace` | :x: |
 
 ### Example Migration
@@ -24,11 +24,11 @@ This pages describes the changes in the vacuum gripper plugin in `gazebo_plugins
 
       <!-- Add a namespace -->
       <robotNamespace>/demo</robotNamespace>
-      
+
       <!-- Link associated with gripper -->
       <bodyName>link</bodyName>
 
-      <!-- Publisher topic name --> 
+      <!-- Publisher topic name -->
       <topicName>custom_grasping</topicName>
 
     </plugin>
@@ -43,10 +43,10 @@ This pages describes the changes in the vacuum gripper plugin in `gazebo_plugins
         <namespace>/demo</namespace>
 
         <!-- Remap service name -->
-        <argument>switch:=custom_switch</argument>
+        <remapping>switch:=custom_switch</remapping>
 
         <!-- Remap publisher topic name -->
-        <argument>grasping:=custom_grasping</argument>
+        <remapping>grasping:=custom_grasping</remapping>
       </ros>
 
       <!-- Link associated with gripper -->
