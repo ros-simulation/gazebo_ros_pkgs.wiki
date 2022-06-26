@@ -14,7 +14,7 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
 | ----- | ----- |
 | `robotNamespace` | `<ros><namespace>` |
 | `bodyName` | `body_name` |
-| `topicName` | `<ros><argument>odom:=custom_odom</argument></ros>` |
+| `topicName` | `<ros><remapping>odom:=custom_odom</remapping></ros>` |
 | `frameName` | `frame_name` |
 | `xyzOffset` | `xyz_offset` (prior to Galactic, use `xyz_offsets`) |
 | `rpyOffset` | `rpy_offset` (prior to Galactic, use `rpy_offsets`) |
@@ -70,7 +70,7 @@ This pages describes the changes in the P3D plugin in `gazebo_plugins` for ROS 2
         <ros>
           <!-- Add namespace and remap the default topic -->
           <namespace>/demo</namespace>
-          <argument>odom:=p3d_demo</argument>
+          <remapping>odom:=p3d_demo</remapping>
         </ros>
 
         <!-- Replace camelCase elements with camel_case ones -->
