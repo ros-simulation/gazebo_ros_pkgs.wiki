@@ -21,8 +21,8 @@ This pages describes the changes the diff drive plugin in `gazebo_plugins` for R
 | `wheelTorque` | `max_wheel_torque` |
 | `wheelAcceleration` | `max_wheel_acceleration` |
 | `publishOdom` | `publish_odom` |
-| `commandTopic` | `<ros><argument>cmd_vel:=custom_cmd_vel</argument></ros>` |
-| `odometryTopic` | `<ros><argument>odom:=custom_odom</argument></ros>` |
+| `commandTopic` | `<ros><remapping>cmd_vel:=custom_cmd_vel</remapping></ros>` |
+| `odometryTopic` | `<ros><remapping>odom:=custom_odom</remapping></ros>` |
 | `publishWheelJointState` | :x: |
 
 ### Example Migration
@@ -83,8 +83,8 @@ This pages describes the changes the diff drive plugin in `gazebo_plugins` for R
           <namespace>/demo</namespace>
 
           <!-- Remap default topics -->
-          <argument>cmd_vel:=cmd_demo</argument>
-          <argument>odom:=odom_demo</argument>
+          <remapping>cmd_vel:=cmd_demo</remapping>
+          <remapping>odom:=odom_demo</remapping>
         </ros>
 
         <!-- Replace camelCase elements with camel_case ones -->
