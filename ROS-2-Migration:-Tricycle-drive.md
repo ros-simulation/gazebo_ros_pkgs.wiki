@@ -30,8 +30,8 @@ This page describes the changes in the tricycle drive plugin in `gazebo_plugins`
 | `encoderWheelLeftJoint` | `encoder_wheel_left_joint` |
 | `encoderWheelRightJoint` | `encoder_wheel_right_joint` |
 | `odometrySource` | `odometry_source` |
-| `commandTopic` | `<ros><argument>cmd_vel:=custom_cmd_vel</argument></ros>` |
-| `odometryTopic` | `<ros><argument>odom:=custom_odom</argument></ros>` |
+| `commandTopic` | `<ros><remapping>cmd_vel:=custom_cmd_vel</remapping></ros>` |
+| `odometryTopic` | `<ros><remapping>odom:=custom_odom</remapping></ros>` |
 
 ### Example Migration
 
@@ -121,9 +121,9 @@ This page describes the changes in the tricycle drive plugin in `gazebo_plugins`
           <namespace>/demo</namespace>
 
           <!-- Remap default topics -->
-          <argument>cmd_vel:=cmd_demo</argument>
-          <argument>odom:=odom_demo</argument>
-          <argument>joint_states:=joints_demo</argument>
+          <remapping>cmd_vel:=cmd_demo</remapping>
+          <remapping>odom:=odom_demo</remapping>
+          <remapping>joint_states:=joints_demo</remapping>
         </ros>
 
         <update_rate>10.0</update_rate>
@@ -132,7 +132,7 @@ This page describes the changes in the tricycle drive plugin in `gazebo_plugins`
         <steering_joint>front_steering_joint</steering_joint>
         <actuated_wheel_joint>front_wheel_joint</actuated_wheel_joint>
         <encoder_wheel_left_joint>left_wheel_joint</encoder_wheel_left_joint>
-        <encoder_wheel_right_joint>right_wheel_joint</encoder_wheel_right_joint>        
+        <encoder_wheel_right_joint>right_wheel_joint</encoder_wheel_right_joint>
 
         <publish_wheel_tf>false</publish_wheel_tf>
         <publish_wheel_joint_state>true</publish_wheel_joint_state>
