@@ -14,7 +14,7 @@ This pages describes the changes in the `gazebo_ros_force` plugin in `gazebo_plu
 | ----- | ----- |
 | `robotNamespace` | `<ros><namespace>` |
 | `bodyName` | `link_name` |
-| `topicName` | `<ros><argument>gazebo_ros_force:=custom_force</argument></ros>` |
+| `topicName` | `<ros><remapping>gazebo_ros_force:=custom_force</remapping></ros>` |
 | :x:  | `force_frame` |
 
 ### Example Migration
@@ -53,7 +53,7 @@ This pages describes the changes in the `gazebo_ros_force` plugin in `gazebo_plu
         <ros>
           <!-- Add namespace and remap the default topic -->
           <namespace>/demo</namespace>
-          <argument>gazebo_ros_force:=force_demo</argument>
+          <remapping>gazebo_ros_force:=force_demo</remapping>
         </ros>
 
         <!-- Replace camelCase elements with camel_case ones -->
