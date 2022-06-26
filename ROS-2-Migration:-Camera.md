@@ -44,8 +44,8 @@ Some of the problems with the ROS 1 approach were:
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
-| `imageTopicName` | `<ros><argument>image_raw:=custom_image_raw</argument></ros>` |
-| `cameraInfoTopicName` | `<ros><argument>camera_info:=custom_camera_info</argument></ros>` |
+| `imageTopicName` | `<ros><remapping>image_raw:=custom_image_raw</remapping></ros>` |
+| `cameraInfoTopicName` | `<ros><remapping>camera_info:=custom_camera_info</remapping></ros>` |
 | `robotNamespace` | ```<ros><namespace>my_namespace</namespace></ros>``` |
 | `cameraName` | `camera_name` |
 | `frameName` | `frame_name` |
@@ -131,14 +131,14 @@ No additional changes.
 
           <!-- Use camera, not camera_triggered -->
           <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
-            <!-- Change namespace, camera name and topics so:
+            <!-- Change namespace, camera name and topics so -
                  * Images are published to: /custom_ns/custom_camera/custom_image
-                 * Camera info is published to: /custom_ns/custom_camera/custom_info 
+                 * Camera info is published to: /custom_ns/custom_camera/custom_info
             -->
             <ros>
               <namespace>custom_ns</namespace>
-              <argument>image_raw:=custom_img</argument>
-              <argument>camera_info:=custom_info</argument>
+              <remapping>image_raw:=custom_img</remapping>
+              <remapping>camera_info:=custom_info</remapping>
             </ros>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
@@ -159,7 +159,7 @@ No additional changes.
 ### Additional changes:
 
 * Instead of using a different plugin, use `gazebo_ros_camera` and pass the `<triggered>true</triggered>` flag.
-* The trigger topic can be changed by remapping: `<ros><argument>image_trigger:=image_trigger_test</argument></ros>`
+* The trigger topic can be changed by remapping: `<ros><remapping>image_trigger:=image_trigger_test</remapping></ros>`
 
 ### Example Migration
 
@@ -231,16 +231,16 @@ No additional changes.
 
           <!-- Use camera, not camera_triggered -->
           <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
-            <!-- Change namespace, camera name and topics so:
+            <!-- Change namespace, camera name and topics so -
                  * Images are published to: /custom_ns/custom_camera/custom_image
-                 * Camera info is published to: /custom_ns/custom_camera/custom_info 
-                 * Trigger is received on: /custom_ns/custom_camera/custom_trigger 
+                 * Camera info is published to: /custom_ns/custom_camera/custom_info
+                 * Trigger is received on: /custom_ns/custom_camera/custom_trigger
             -->
             <ros>
               <namespace>custom_ns</namespace>
-              <argument>image_raw:=custom_img</argument>
-              <argument>camera_info:=custom_info</argument>
-              <argument>image_trigger:=custom_trigger</argument>
+              <remapping>image_raw:=custom_img</remapping>
+              <remapping>camera_info:=custom_info</remapping>
+              <remapping>image_trigger:=custom_trigger</remapping>
             </ros>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
@@ -272,8 +272,8 @@ No additional changes.
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
-| `imageTopicName` | `<ros><argument>custom_cam/cam_name/image_raw:=custom_image_raw</argument></ros>` |
-| `cameraInfoTopicName` | `<ros><argument>custom_cam/cam_name/camera_info_:=custom_camera_info</argument></ros>` |
+| `imageTopicName` | `<ros><remapping>custom_cam/cam_name/image_raw:=custom_image_raw</remapping></ros>` |
+| `cameraInfoTopicName` | `<ros><remapping>custom_cam/cam_name/camera_info_:=custom_camera_info</remapping></ros>` |
 
 ### Example Migration
 
@@ -317,7 +317,7 @@ No additional changes.
           <update_rate>1</update_rate>
 
           <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
-            <!-- Change namespace, camera name and topics so:
+            <!-- Change namespace, camera name and topics so -
                  * Left images are published to: /custom_ns/custom_camera/left/custom_image
                  * Right images are published to: /custom_ns/custom_camera/right/custom_image
                  * Left camera info is published to: /custom_ns/custom_camera/left/custom_camera_info
@@ -326,10 +326,10 @@ No additional changes.
             <ros>
               <namespace>custom_ns</namespace>
               <!-- topics need to be prefixed with camera_name for remapping -->
-              <argument>custom_camera/left/image_raw:=custom_camera/left/custom_image</argument>
-              <argument>custom_camera/right/image_raw:=custom_camera/right/custom_image</argument>
-              <argument>custom_camera/left/camera_info:=custom_camera/left/custom_camera_info</argument>
-              <argument>custom_camera/right/camera_info:=custom_camera/right/custom_camera_info</argument>
+              <remapping>custom_camera/left/image_raw:=custom_camera/left/custom_image</remapping>
+              <remapping>custom_camera/right/image_raw:=custom_camera/right/custom_image</remapping>
+              <remapping>custom_camera/left/camera_info:=custom_camera/left/custom_camera_info</remapping>
+              <remapping>custom_camera/right/camera_info:=custom_camera/right/custom_camera_info</remapping>
             </ros>
 
             <camera_name>custom_camera</camera_name>
@@ -343,7 +343,7 @@ No additional changes.
 
 ### Additional changes:
 * Instead of using a different plugin, use `gazebo_ros_camera` as [gazebo_ros_multicamera](#gazebo_ros_multicamera) and pass `<triggered>true</triggered>` flag.
-* The trigger topic can be changed by remapping: `<ros><argument>image_trigger:=image_trigger_test</argument></ros>`
+* The trigger topic can be changed by remapping: `<ros><remapping>image_trigger:=image_trigger_test</remapping></ros>`
 
 ## gazebo_ros_depth_camera
 
@@ -355,9 +355,9 @@ No additional changes.
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
-| `depthImageTopicName` | `<ros><argument>custom_cam/image_depth:=custom_depth_raw</argument></ros>` |
-| `depthImageCameraInfoTopicName` | `<ros><argument>custom_cam/camera_info_depth:=custom_camera_info</argument></ros>` |
-| `pointCloudTopicName` | `<ros><argument>custom_cam/points:=custom_points</argument></ros>` |
+| `depthImageTopicName` | `<ros><remapping>custom_cam/image_depth:=custom_depth_raw</remapping></ros>` |
+| `depthImageCameraInfoTopicName` | `<ros><remapping>custom_cam/camera_info_depth:=custom_camera_info</remapping></ros>` |
+| `pointCloudTopicName` | `<ros><remapping>custom_cam/points:=custom_points</remapping></ros>` |
 | `pointCloudCutoff` | `min_depth` |
 
 ### Example Migration
@@ -433,20 +433,20 @@ No additional changes.
           </camera>
 
           <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
-            <!-- Change namespace, camera name and topics so:
+            <!-- Change namespace, camera name and topics so -
                  * Raw images are published to: /custom_ns/custom_camera/custom_image
                  * Depth images are published to: /custom_ns/custom_camera/custom_image_depth
                  * Raw image camera info is published to: /custom_ns/custom_camera/custom_info_raw
                  * Depth image camera info is published to: /custom_ns/custom_camera/custom_info_depth
-                 * Point cloud is published to: /custom_ns/custom_camera/custom_points 
+                 * Point cloud is published to: /custom_ns/custom_camera/custom_points
             -->
             <ros>
               <namespace>custom_ns</namespace>
-              <argument>custom_camera/image_raw:=custom_camera/custom_image</argument>
-              <argument>custom_camera/image_depth:=custom_camera/custom_image_depth</argument>
-              <argument>custom_camera/camera_info:=custom_camera/custom_info_raw</argument>
-              <argument>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</argument>
-              <argument>custom_camera/points:=custom_camera/custom_points</argument>
+              <remapping>custom_camera/image_raw:=custom_camera/custom_image</remapping>
+              <remapping>custom_camera/image_depth:=custom_camera/custom_image_depth</remapping>
+              <remapping>custom_camera/camera_info:=custom_camera/custom_info_raw</remapping>
+              <remapping>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</remapping>
+              <remapping>custom_camera/points:=custom_camera/custom_points</remapping>
             </ros>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
@@ -550,20 +550,20 @@ No additional changes.
           </camera>
 
           <plugin name="plugin_name" filename="libgazebo_ros_camera.so">
-            <!-- Change namespace, camera name and topics so:
+            <!-- Change namespace, camera name and topics so -
                  * Raw images are published to: /custom_ns/custom_camera/custom_image
                  * Depth images are published to: /custom_ns/custom_camera/custom_image_depth
                  * Raw image camera info is published to: /custom_ns/custom_camera/custom_info_raw
                  * Depth image camera info is published to: /custom_ns/custom_camera/custom_info_depth
-                 * Point cloud is published to: /custom_ns/custom_camera/custom_points 
+                 * Point cloud is published to: /custom_ns/custom_camera/custom_points
             -->
             <ros>
               <namespace>custom_ns</namespace>
-              <argument>custom_camera/image_raw:=custom_camera/custom_image</argument>
-              <argument>custom_camera/image_depth:=custom_camera/custom_image_depth</argument>
-              <argument>custom_camera/camera_info:=custom_camera/custom_info_raw</argument>
-              <argument>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</argument>
-              <argument>custom_camera/points:=custom_camera/custom_points</argument>
+              <remapping>custom_camera/image_raw:=custom_camera/custom_image</remapping>
+              <remapping>custom_camera/image_depth:=custom_camera/custom_image_depth</remapping>
+              <remapping>custom_camera/camera_info:=custom_camera/custom_info_raw</remapping>
+              <remapping>custom_camera/camera_info_depth:=custom_camera/custom_info_depth</remapping>
+              <remapping>custom_camera/points:=custom_camera/custom_points</remapping>
             </ros>
 
             <!-- Set camera name. If empty, defaults to sensor name (i.e. "sensor_name") -->
