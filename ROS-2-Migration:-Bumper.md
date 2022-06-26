@@ -12,7 +12,7 @@ This pages describes the changes in the bumper plugin in `gazebo_plugins` for RO
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
-| `bumperTopicName` | `<ros><argument>bumper_states:=custom_topic</argument></ros>` |
+| `bumperTopicName` | `<ros><remapping>bumper_states:=custom_topic</remapping></ros>` |
 | `frameName` | `frame_name` |
 | `robotNamespace` | :x: |
 
@@ -32,7 +32,7 @@ This pages describes the changes in the bumper plugin in `gazebo_plugins` for RO
   <plugin name="plugin_name" filename="libgazebo_ros_bumper.so">
     <ros>
       <namespace>demo</namespace>
-      <argument>bumper_states:=bumper_demo</argument>
+      <remapping>bumper_states:=bumper_demo</remapping>
     </ros>
     <frame_name>world</frame_name>
   </plugin>
