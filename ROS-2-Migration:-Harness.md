@@ -3,7 +3,7 @@ This pages describes the changes in the harness plugin in `gazebo_plugins` for R
 
 ### Summary
 
-* Instead of using `std_msgs/msg/Bool` for detach messages and checking for truth value, detach messages are now `std_msgs/msg/Empty`. On receiving the message, without any checks, the joint would be detached. 
+* Instead of using `std_msgs/msg/Bool` for detach messages and checking for truth value, detach messages are now `std_msgs/msg/Empty`. On receiving the message, without any checks, the joint would be detached.
 * Harness topics can now be changed using remapping arguments.
 * By setting the `<init_vel>` in sdf, the initial velocity of harness on launching gazebo can be set.
 
@@ -93,11 +93,11 @@ This pages describes the changes in the harness plugin in `gazebo_plugins` for R
 
         <!-- Default harness velocity topic `${MODEL_NAME}/harness/velocity` can be changed -->
         <!-- Here it is set to `/demo/velocity_demo` -->
-        <argument>box/harness/velocity:=velocity_demo</argument>
+        <remapping>box/harness/velocity:=velocity_demo</remapping>
 
         <!-- Default harness detach topic `${MODEL_NAME}/harness/detach` can be changed -->
         <!-- Here it is set to `/demo/detach_demo` -->
-        <argument>box/harness/detach:=detach_demo</argument>
+        <remapping>box/harness/detach:=detach_demo</remapping>
       </ros>
       <!-- set initial harness velocity -->
       <init_vel>-0.1</init_vel>
