@@ -17,8 +17,8 @@ This pages describes the changes in the planar move plugin in `gazebo_plugins` f
 | ----- | ----- |
 | `odometryFrame` | `odometry_frame` |
 | `odometryRate` | `publish_rate` |
-| `commandTopic` | `<ros><argument>cmd_vel:=custom_cmd_vel</argument></ros>` |
-| `odometryTopic` | `<ros><argument>odom:=custom_odom</argument></ros>` |
+| `commandTopic` | `<ros><remapping>cmd_vel:=custom_cmd_vel</remapping></ros>` |
+| `odometryTopic` | `<ros><remapping>odom:=custom_odom</remapping></ros>` |
 | `odometryFrame` | `odometry_frame` |
 | `robotBaseFrame` | `robot_base_frame` |
 | `robotNamespace` | :x: |
@@ -54,8 +54,8 @@ This pages describes the changes in the planar move plugin in `gazebo_plugins` f
         <namespace>/demo</namespace>
 
         <!-- Remap the default topic -->
-        <argument>cmd_vel:=custom_cmd_vel</argument>
-        <argument>odom:=custom_odom</argument>
+        <remapping>cmd_vel:=custom_cmd_vel</remapping>
+        <remapping>odom:=custom_odom</remapping>
 
       </ros>
 
