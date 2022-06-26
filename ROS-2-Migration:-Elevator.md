@@ -10,7 +10,7 @@ This pages describes the changes in the elevator plugin in `gazebo_plugins` for 
 
 | ROS 1 | ROS 2 |
 | ----- | ----- |
-| `topic` | `<ros><argument>elevator:=custom_elevator</argument></ros>` |
+| `topic` | `<ros><remapping>elevator:=custom_elevator</remapping></ros>` |
 | `robotNamespace` | :x: |
 
 ### Example Migration
@@ -37,7 +37,7 @@ This pages describes the changes in the elevator plugin in `gazebo_plugins` for 
       <plugin name="elevator" filename="libgazebo_ros_elevator.so">
         <ros>
           <namespace>demo</namespace>
-          <argument>elevator:=elevator_demo</argument>
+          <remapping>elevator:=elevator_demo</remapping>
         </ros>
         <!-- floor constraints -->
         <bottom_floor>0</bottom_floor>
