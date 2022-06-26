@@ -12,7 +12,7 @@ This pages describes the changes the video plugin in `gazebo_plugins` for ROS 2,
 | ----- | ----- |
 | `width` | `width` |
 | `height` | `height` |
-| `topicName` | `<ros><argument>image_raw:=custom_image_raw</argument></ros>` |
+| `topicName` | `<ros><remapping>image_raw:=custom_image_raw</remapping></ros>` |
 
 ### Example Migration
 
@@ -53,7 +53,7 @@ This pages describes the changes the video plugin in `gazebo_plugins` for ROS 2,
           <plugin name="display_video_controller" filename="libgazebo_ros_video.so">
             <ros>
               <!-- Remap for image topic to be subscribed -->
-              <argument>~/image_raw:=/camera1/image_raw</argument>
+              <remapping>~/image_raw:=/camera1/image_raw</remapping>
             </ros>
             <height>120</height>
             <width>160</width>
